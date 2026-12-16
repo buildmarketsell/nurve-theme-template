@@ -1,0 +1,89 @@
+{
+  "general": {
+    "meta_tagline": "Duerme. Rinde. Repite.",
+    "pagination": "Paginación",
+    "verified": "Verificado",
+    "customer_testimonials": "Opiniones de clientes",
+    "email_address": "Correo electrónico"
+  },
+  "header": {
+    "promo_label": "Mensaje promocional",
+    "main_navigation": "Navegación principal",
+    "mobile_navigation": "Navegación móvil",
+    "search": "Buscar",
+    "account": "Cuenta",
+    "cart_with_count": "Carrito ({{ count }} artículos)",
+    "open_menu": "Abrir menú",
+    "close_menu": "Cerrar menú",
+    "view_cart": "Ver carrito ({{ count }})"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Añadir al carrito",
+      "adding": "Añadiendo...",
+      "sold_out": "Agotado",
+      "view_product": "Ver producto",
+      "save_percent": "Ahorra un {{ percent }}%",
+      "save_amount": "Ahorra {{ amount }}",
+      "percent_off": "{{ percent }}% de descuento",
+      "out_of_stock": "Sin existencias",
+      "all_addons": "Todos los complementos",
+      "select_quantity": "Elige la cantidad",
+      "quantity": "Cantidad",
+      "package": "Pack",
+      "sold_percent": "{{ percent }}% vendido",
+      "reviews_count": "({{ count }} reseñas)",
+      "previous_image": "Imagen anterior",
+      "next_image": "Imagen siguiente",
+      "product_images": "Imágenes del producto",
+      "view_image": "Ver imagen {{ index }}",
+      "product_details": "Detalles del producto",
+      "free_badge": "GRATIS",
+      "free_gifts_title": "Regalos gratis con tu pedido de hoy:",
+      "payment_methods": "Métodos de pago aceptados: Visa, Mastercard, American Express, PayPal, Apple Pay, Shop Pay",
+      "gift_value": "(valorado en {{ value }})",
+      "rating_label": "{{ rating }} de 5 estrellas",
+      "sample_title": "Producto de ejemplo {{ index }}"
+    }
+  },
+  "collections": {
+    "sort_by": "Ordenar:",
+    "empty": "No hay productos en esta colección.",
+    "browse_all": "Ver todos los productos",
+    "products_count": {
+      "one": "{{ count }} producto",
+      "other": "{{ count }} productos"
+    }
+  },
+  "cart": {
+    "product": "Producto",
+    "quantity": "Cantidad",
+    "total": "Total",
+    "remove": "Eliminar",
+    "decrease_quantity": "Reducir cantidad",
+    "increase_quantity": "Aumentar cantidad",
+    "subtotal": "Subtotal",
+    "checkout": "Finalizar compra",
+    "update": "Actualizar carrito",
+    "free": "Gratis",
+    "drawer": {
+      "title": "Carrito",
+      "close": "Cerrar carrito",
+      "empty": "Tu carrito está vacío.",
+      "keep_shopping": "Seguir comprando",
+      "gift_included": "Incluido",
+      "error": "No hemos podido actualizar tu carrito. Inténtalo de nuevo."
+    }
+  },
+  "contact": {
+    "name": "Nombre completo",
+    "subject": "Asunto",
+    "message": "Mensaje",
+    "send": "Enviar mensaje"
+  },
+  "not_found": {
+    "heading": "Página no encontrada",
+    "text": "La página que buscas no existe o se ha movido.",
+    "back_home": "Volver al inicio"
+  }
+}

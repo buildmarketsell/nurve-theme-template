@@ -1,0 +1,751 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "split_hero": {
+      "type": "product-split-hero",
+      "blocks": {
+        "bullet_1": {
+          "type": "bullet",
+          "settings": {
+            "text": "Sin sonido, solo vibraciones potentes"
+          }
+        },
+        "bullet_2": {
+          "type": "bullet",
+          "settings": {
+            "text": "Sin picos de cortisol por la mañana"
+          }
+        },
+        "bullet_3": {
+          "type": "bullet",
+          "settings": {
+            "text": "Sin ondas electromagnéticas, sin Bluetooth, sin distracciones"
+          }
+        }
+      },
+      "block_order": [
+        "bullet_1",
+        "bullet_2",
+        "bullet_3"
+      ],
+      "settings": {
+        "announcement": "Ahora con 2x de potencia de vibración 😴",
+        "rating_text": "MÁS DE 10.000 CLIENTES SATISFECHOS",
+        "headline": "La alarma de vibración [silenciosa] que solo te despierta a ti.",
+        "headline_pills": "{wifi-off} Sin ondas electromagnéticas, {screen-off} Sin pantalla",
+        "subheadline": "Nurve te despierta con {wave} [vibración], no con sonido. [Sin pantalla], [sin app], [sin ondas electromagnéticas], mientras los tuyos siguen {moon} [durmiendo].",
+        "note": "",
+        "show_clouds": true
+      },
+      "disabled": true
+    },
+    "story_hero": {
+      "type": "product-story-hero",
+      "blocks": {
+        "bullet_1": {
+          "type": "bullet",
+          "settings": {
+            "text": "Sin sonido, solo vibraciones potentes"
+          }
+        },
+        "bullet_2": {
+          "type": "bullet",
+          "settings": {
+            "text": "Sin picos de cortisol por la mañana"
+          }
+        },
+        "bullet_3": {
+          "type": "bullet",
+          "settings": {
+            "text": "Sin ondas electromagnéticas, sin Bluetooth, sin distracciones"
+          }
+        }
+      },
+      "block_order": [
+        "bullet_1",
+        "bullet_2",
+        "bullet_3"
+      ],
+      "disabled": true,
+      "settings": {
+        "announcement": "Ahora con 2x de potencia de vibración 😴",
+        "rating_text": "MÁS DE 10.000 CLIENTES SATISFECHOS",
+        "headline": "La alarma de vibración [silenciosa] que solo te despierta a ti. Sin ondas electromagnéticas. Sin notificaciones.",
+        "body": "<p>Las alarmas del móvil despiertan a toda la casa y aun así las pospones. Nurve vibra en tu muñeca, donde los nervios están cerca de la piel, así que es mucho más difícil ignorarla que un sonido. Te despiertas tranquilo, sin picos de cortisol, y los demás siguen durmiendo.</p>",
+        "media_fit": "contain"
+      }
+    },
+    "listicle": {
+      "type": "product-listicle",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "image_asset": "listicle-wake.webp",
+            "title": "Nurve solo te despierta a ti, con vibraciones imposibles de ignorar",
+            "body": "<p>La alarma del móvil despierta a tu pareja, a los niños y al perro, y si tienes el sueño profundo, puede que ni así te despierte.</p><p>Nurve vibra en tu muñeca, donde los nervios están cerca de la piel, así que es mucho más difícil ignorarla que un sonido. Solo la notas tú: te levantas a tu hora y los demás siguen durmiendo.</p>"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "image_asset": "listicle-no-emf.webp",
+            "title": "Sin ondas electromagnéticas de Bluetooth o wifi. Llévala toda la noche con total tranquilidad",
+            "body": "<p>Los relojes inteligentes y las pulseras de actividad siguen conectados toda la noche, emitiendo ondas electromagnéticas desde un dispositivo pegado a tu piel durante 8 horas.&nbsp;</p><p>Estudios recientes han relacionado la exposición a radiofrecuencia de bajo nivel a largo plazo con el estrés oxidativo en las células.</p><p>Nurve funciona 100% sin conexión. No tiene Bluetooth, ni wifi, ni conexión móvil. Puedes dormir tranquilo, sin preguntarte si tu reloj está afectando tu sueño.</p>"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "image_asset": "listicle-no-distractions.webp",
+            "title": "Nada de notificaciones ni distracciones. Más tiempo para las cosas que importan",
+            "body": "<p>Si tu alarma está en el móvil, el móvil es lo primero que tocas por la mañana y lo último que ves por la noche. Apagas la alarma y ya estás metido en el correo, las noticias y 40 mensajes sin leer.</p><p>Nurve no tiene pantalla ni notificaciones, y solo hace una cosa. El móvil puede cargarse en otra habitación y tus primeros minutos del día son para ti.</p>"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "image_asset": "listicle-calm-morning.webp",
+            "title": "Empieza la mañana sin picos de cortisol y rinde al máximo",
+            "body": "<p>Una alarma estridente te saca del sueño con el corazón a mil y empiezas el día ya estresado.</p><p>Nurve te despierta con una vibración constante en la muñeca, así que te levantas despejado y tranquilo. Puedes programar hasta 3 alarmas: un primer aviso suave y una última que no podrás ignorar.</p>"
+          }
+        },
+        "item_5": {
+          "type": "item",
+          "settings": {
+            "image_asset": "listicle-battery.webp",
+            "title": "Dos semanas con una sola carga",
+            "body": "<p>Una alarma que no te falla.</p><p>Nurve dura más de 14 días con una carga y se recarga en una hora aproximadamente. Sin app, sin cuenta y sin emparejar nada. Programas tu hora de despertar con el botón de la pulsera en segundos.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5"
+      ],
+      "settings": {
+        "heading": "5 razones por las que [más de 10.000 madrugadores] eligen a Nurve",
+        "alternate": false
+      },
+      "disabled": true
+    },
+    "product_hero": {
+      "type": "product-hero",
+      "blocks": {
+        "free_gift_shipping": {
+          "type": "free_gift",
+          "settings": {
+            "product": "",
+            "title": "Envío gratis",
+            "value": "",
+            "add_to_cart": false
+          }
+        },
+        "package_1": {
+          "type": "package",
+          "settings": {
+            "quantity": 1,
+            "title": "Compra 1 Nurve",
+            "subtitle": "",
+            "discount_percent": 0,
+            "discount_amount": 0,
+            "free_units": 0,
+            "tag": "BÁSICO",
+            "tag_style": "secondary",
+            "perks": "",
+            "selected": true
+          }
+        },
+        "package_2": {
+          "type": "package",
+          "settings": {
+            "quantity": 2,
+            "title": "Compra 2 y ahorra un 18%",
+            "subtitle": "",
+            "discount_percent": 0,
+            "discount_amount": 645,
+            "free_units": 0,
+            "save_percent_label": 18,
+            "tag": "RECOMENDADO",
+            "tag_style": "primary",
+            "perks": "",
+            "selected": false
+          }
+        },
+        "package_3": {
+          "type": "package",
+          "settings": {
+            "quantity": 4,
+            "title": "Paga 3 y llévate 4",
+            "subtitle": "1 pulsera gratis",
+            "discount_percent": 0,
+            "discount_amount": 1620,
+            "free_units": 0,
+            "tag": "MEJOR PRECIO",
+            "tag_style": "highlight",
+            "perks": "",
+            "selected": false
+          }
+        }
+      },
+      "block_order": [
+        "free_gift_shipping",
+        "package_1",
+        "package_2",
+        "package_3"
+      ],
+      "settings": {
+        "addons_title": "Completa el set",
+        "addons_all_url": "",
+        "addon_product_1": "3d-sleep-eye-mask",
+        "addon_label_1": "",
+        "addon_copy_1": "Bloquea toda la luz sin presionar los ojos. Su forma 3D deja espacio a las pestañas, así duermes a oscuras hasta que Nurve te despierte.",
+        "addon_product_2": "anti-blue-light-glasses",
+        "addon_label_2": "",
+        "addon_copy_2": "Bloquean la luz azul para que te duermas antes. Sus lentes naranjas relajan tu cerebro por la noche y tu cuerpo entra en modo sueño de forma natural.",
+        "addon_product_3": "",
+        "addon_label_3": "",
+        "addon_copy_3": "",
+        "badges": "",
+        "headline": "Despiértate a tu hora [sin sonido]",
+        "cta_text": "Pedir ahora",
+        "packages_title": "Elige tu pack",
+        "packages_band_image": true,
+        "rating_text": "4,7 / 5 según más de 10.000 clientes",
+        "shortquote": "",
+        "shortquote_stars": true,
+        "shortquote_badge": "Comprador verificado",
+        "urgency_text": "",
+        "feature_1": "",
+        "feature_1_icon": "bed",
+        "feature_2": "",
+        "feature_2_icon": "person",
+        "feature_3": "",
+        "feature_3_icon": "shield",
+        "feature_4": "",
+        "feature_4_icon": "return",
+        "feature_5": "",
+        "feature_5_icon": "bell_off",
+        "feature_6": "",
+        "feature_6_icon": "shield",
+        "low_stock_text": "Quedan pocas unidades, se agotan rápido",
+        "low_stock_threshold": 20,
+        "countdown_label": "El envío gratis termina en",
+        "countdown_end": "",
+        "tracker_alert": "",
+        "tracker_footnote": "",
+        "sold_pct": 89,
+        "sold_label": "Quedan pocas unidades",
+        "trust_title": "Garantía de devolución de 30 días",
+        "headline_marker": true,
+        "headline_pills": "{bed} Despertar 100% asegurado, {person} Solo la notas tú, {shield} 30 noches de prueba sin riesgo",
+        "subheadline": "",
+        "badges_mobile": "",
+        "headline_note": "Para quien quiere despertarse sin despertar a nadie más"
+      }
+    },
+    "how_it_works": {
+      "type": "product-how-it-works",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "text": "programa tu alarma"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "text": "póntela para dormir"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "text": "despierta con la vibración"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "title": "Nurve funciona con tecnología VIBRATIONMAX™",
+        "video_asset": "how-it-works-v2.mp4",
+        "chips": "alarma silenciosa, batería de 14 días, 100% sin distracciones",
+        "statement": "Te despierta con una vibración que solo notas tú.",
+        "mechanism": "<p>Nuestra tecnología <strong>VIBRATIONMAX™</strong> actúa sobre los nervios de la muñeca, que envían señales directas al cerebro imposibles de ignorar. Diseñada para despertar hasta a los más dormilones. Una alarma en la que puedes confiar en tus días más importantes, sin despertar a nadie más.</p>"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial_CxjA7F": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Entre cambios de zona horaria y habitaciones de hotel, he probado todas las apps de alarma que existen. Nurve es la primera que de verdad me despierta sin molestar a quien esté en la habitación conmigo. Ya va siempre en mi equipaje de mano.",
+            "name": "Liv Yedgari",
+            "role": "Bloguera de viajes",
+            "verified": true
+          }
+        },
+        "testimonial_Wy8xDA": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Soy tan sensible a la luz y al ruido que las alarmas normales me dejaban con ansiedad antes de salir de la cama. Nurve cambió toda mi rutina de mañana. Ahora me despierto tranquila, presente y con ganas de dar mi primera clase.",
+            "name": "Maria Chen",
+            "role": "Profesora de yoga",
+            "verified": true
+          }
+        },
+        "testimonial_ND9hPg": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Trabajando de noche, mis horarios de sueño son un caos. Nurve es silenciosa, discreta y, sinceramente, la única alarma que me ha funcionado con estos horarios.",
+            "name": "Tom Reyes",
+            "role": "Enfermero de noche",
+            "verified": true
+          }
+        },
+        "testimonial_kK3qVr": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Un producto brutal. Te despierta a la primera vibración, y eso que soy de los que no se enteran de varias alarmas seguidas.",
+            "name": "Ryan A.",
+            "role": "Monitor de esquí",
+            "verified": true
+          }
+        },
+        "testimonial_Nc3QaA": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Estaba cansada de usar tecnología 24/7. Hoy en día todo necesita wifi o bluetooth. Con esto duermo bien, me despierto descansada y no tengo que preocuparme de estar conectada ni de cargarla.",
+            "name": "Sarah Booth",
+            "role": "Coach holística",
+            "verified": true
+          }
+        },
+        "testimonial_zJPYXG": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Soy técnico y casi todos los días tengo que levantarme a las 5 sin despertar a mi familia. Y tampoco quería un reloj inteligente con cien funciones que me distraigan. Para mí es perfecta.",
+            "name": "Damian Alfonso",
+            "role": "Técnico electricista",
+            "verified": true
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_CxjA7F",
+        "testimonial_Wy8xDA",
+        "testimonial_ND9hPg",
+        "testimonial_kK3qVr",
+        "testimonial_Nc3QaA",
+        "testimonial_zJPYXG"
+      ],
+      "disabled": true,
+      "settings": {
+        "stat": "Más de 10.000 clientes en todo el mundo confían en Nurve",
+        "eyebrow": "",
+        "heading": "Resultados reales de personas reales"
+      }
+    },
+    "customer_reviews": {
+      "type": "product-reviews",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "name": "Gabriel Loureiro",
+            "verified": false,
+            "date": "",
+            "rating": 5,
+            "text": "La compré porque me despierto a las 5:00 por el trabajo y mi mujer estaba harta de que la despertara también. Ya no es un problema. La pulsera es muy cómoda y sobre todo cumple con su propósito  🙏",
+            "highlight": "Aquí irá lo que cuente un cliente real",
+            "image": "shopify://shop_images/CFKcVPifKp_mid.jpg"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "name": "Nerea",
+            "verified": false,
+            "date": "",
+            "rating": 4,
+            "text": "Pensaba que no me iba a despertar pero funciona muy bien. Las instrucciones un poco malas pero bueno eso es un detalle secundario. En general muy contenta.",
+            "highlight": "",
+            "image": "shopify://shop_images/bdSGLcSS_O_mid.jpg"
+          }
+        },
+        "review_a6UeAH": {
+          "type": "review",
+          "settings": {
+            "name": "Jaime G.",
+            "verified": false,
+            "date": "",
+            "rating": 5,
+            "text": "Paso mucho tiempo con las pantallas y lo último que queria era otro aparato más que me hiciera perder el tiempo y que me distrajera todo el rato tipo los relojes inteligentes que hay ahora. Por eso me encanta esta pulsera. Simplemente te despierta y ya esta, sin tonterias. Lo de que no tiene EMFs es un plus muy grande.",
+            "highlight": "",
+            "image": "shopify://shop_images/4oYOvDpGJZo_mid.jpg"
+          }
+        },
+        "review_y9rWXk": {
+          "type": "review",
+          "settings": {
+            "name": "G.C",
+            "verified": false,
+            "date": "",
+            "rating": 5,
+            "text": "Tengo TDAH y la verdad es que se nota mucho la diferencia de despertarse con el ruido insoportable de la arma del movil y con una alarma de vibración. Super recomendado ♥️",
+            "highlight": "",
+            "image": "shopify://shop_images/MW7wr-1ZbP_mid.jpg"
+          }
+        },
+        "review_qGqwE7": {
+          "type": "review",
+          "settings": {
+            "name": "Diego Paniaguas",
+            "verified": false,
+            "date": "",
+            "rating": 5,
+            "text": "La cogí porque despertaba todas las noches al bebé y a mi mujer. Muy buen producto, cumple con su función y también lo uso para recordatorios. He notado la diferencia entre despertarme con una alarma y la pulsera en el estado de animo por la mañana.",
+            "highlight": "",
+            "image": "shopify://shop_images/Kp_kc96OU_mid.jpg"
+          }
+        },
+        "review_WRLgmR": {
+          "type": "review",
+          "settings": {
+            "name": "Carla S.",
+            "verified": false,
+            "date": "",
+            "rating": 5,
+            "text": "Parece más cara de lo que es. Se ve muy bien en la muñeca. Muy buen producto",
+            "highlight": "",
+            "image": "shopify://shop_images/PX1tpB8Zq_mid.jpg"
+          }
+        },
+        "review_H9ad3D": {
+          "type": "review",
+          "settings": {
+            "name": "Antonio",
+            "verified": false,
+            "date": "",
+            "rating": 5,
+            "text": "Me costó un poco acostumbrarme, pero estoy muy contento con el producto. Me despertaba irritado por la alarma todos los días y ahora empiezo las mañas super bien. Fue una buena decisión",
+            "highlight": "",
+            "image": "shopify://shop_images/1789107746__0__RRC40y1i__B2rvPBh6e__original.webp"
+          }
+        },
+        "review_TnPrFf": {
+          "type": "review",
+          "settings": {
+            "name": "Miguel",
+            "verified": false,
+            "date": "",
+            "rating": 5,
+            "text": "La compré para no despertar al bebé. Me levanto a las 4 de la mañana así que se podría decir que esta pulsera casi que salva mi matrimonio 😂",
+            "highlight": "",
+            "image": "shopify://shop_images/1772212411__1772212405519-image__original.webp"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_a6UeAH",
+        "review_y9rWXk",
+        "review_qGqwE7",
+        "review_WRLgmR",
+        "review_H9ad3D",
+        "review_TnPrFf"
+      ],
+      "settings": {
+        "preview_only": false,
+        "heading": "Esto es lo que dicen nuestros clientes",
+        "rating_value": "4.7",
+        "rating_count": "4286",
+        "verified_label": "Compra verificada"
+      }
+    },
+    "product_comparison": {
+      "type": "product-comparison",
+      "blocks": {
+        "comparison_row_1": {
+          "type": "comparison_row",
+          "settings": {
+            "label": "Te despierta",
+            "column_2_value": true,
+            "column_3_value": true
+          }
+        },
+        "comparison_row_2": {
+          "type": "comparison_row",
+          "settings": {
+            "label": "Pensada para quien tiene el sueño profundo",
+            "column_2_value": true,
+            "column_3_value": false
+          }
+        },
+        "comparison_row_3": {
+          "type": "comparison_row",
+          "settings": {
+            "label": "Batería de más de 14 días",
+            "column_2_value": false,
+            "column_3_value": false
+          }
+        },
+        "comparison_row_4": {
+          "type": "comparison_row",
+          "settings": {
+            "label": "No despierta a los tuyos",
+            "column_2_value": false,
+            "column_3_value": true
+          }
+        },
+        "comparison_row_6": {
+          "type": "comparison_row",
+          "settings": {
+            "label": "Un botón, sin app ni distracciones",
+            "column_2_value": false,
+            "column_3_value": false
+          }
+        },
+        "comparison_row_7": {
+          "type": "comparison_row",
+          "settings": {
+            "label": "Sin ondas electromagnéticas de wifi o Bluetooth",
+            "column_2_value": true,
+            "column_3_value": false
+          }
+        },
+        "comparison_row_5": {
+          "type": "comparison_row",
+          "settings": {
+            "label": "30 noches de prueba sin riesgo",
+            "column_2_value": false,
+            "column_3_value": false
+          }
+        }
+      },
+      "block_order": [
+        "comparison_row_1",
+        "comparison_row_2",
+        "comparison_row_3",
+        "comparison_row_4",
+        "comparison_row_6",
+        "comparison_row_7",
+        "comparison_row_5"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "¿Por qué deberías elegir la pulsera Nurve?",
+        "subheading": "",
+        "accent_color": "#1d1d1f",
+        "product_image": "shopify://shop_images/Frame_8224.png",
+        "product_name": "Nurve",
+        "column_2_name": "Vibrador de cama",
+        "column_2_image": "",
+        "column_3_name": "Reloj inteligente",
+        "column_3_image": "shopify://shop_images/Frame_8225.png",
+        "column_2_image_asset": "comparison-bed-shaker.webp"
+      }
+    },
+    "product_faq": {
+      "type": "product-faq",
+      "blocks": {
+        "faq_item_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "¿Qué es?",
+            "answer": "Nurve es una pulsera despertador que vibra en tu muñeca a la hora que elijas. Está pensada para quien tiene el sueño profundo o comparte habitación: te despierta solo a ti, y nadie más en casa se entera."
+          }
+        },
+        "faq_item_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "¿De verdad me va a despertar?",
+            "answer": "Sí. La vibración actúa directamente sobre la muñeca, donde los nervios están cerca de la piel, así que es mucho más difícil de ignorar que un sonido. Está pensada para quienes tienen el sueño muy profundo. Y si te preocupa apagarla medio dormido, puedes programar hasta 3 alarmas seguidas."
+          }
+        },
+        "faq_item_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "¿Cómo se programa?",
+            "answer": "Con el único botón de la pulsera. No necesitas app, móvil ni Bluetooth. Puedes poner hasta 3 alarmas y, a la hora elegida, Nurve vibra hasta que la apagas."
+          }
+        },
+        "faq_item_4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "¿Para quién es ideal?",
+            "answer": "Para quien comparte cama o habitación y no quiere despertar a nadie, para quien tiene el sueño muy profundo y para quien quiere despertarse sin el sobresalto de un sonido. También es un buen regalo para tu pareja, un padre, una madre o un hijo."
+          }
+        },
+        "faq_item_VDrMRM": {
+          "type": "faq_item",
+          "settings": {
+            "question": "¿No es lo mismo que un reloj inteligente?",
+            "answer": "Los relojes inteligentes vibran para avisarte de mensajes durante el día y hay que cargarlos casi cada noche. Nurve está hecha solo para despertarte: sin pantalla, sin notificaciones y con más de 14 días de batería, así que puedes dormir con ella puesta sin preocuparte."
+          }
+        },
+        "faq_item_qkPazH": {
+          "type": "faq_item",
+          "settings": {
+            "question": "¿Cuánto dura la batería y cómo se carga?",
+            "answer": "Más de 14 días con una sola carga, según el uso. No necesita cable: la pulsera se enchufa directamente a un puerto USB, por ejemplo el cargador de tu móvil, y se carga en una hora aproximadamente."
+          }
+        },
+        "faq_item_X6xKaP": {
+          "type": "faq_item",
+          "settings": {
+            "question": "¿De qué está hecha? ¿Puedo mojarla?",
+            "answer": "Está hecha de silicona hipoalergénica, cómoda y flexible para llevarla toda la noche. Resiste salpicaduras y lluvia (IP65), pero no la sumerjas ni te duches con ella."
+          }
+        },
+        "faq_item_6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Envíos y devoluciones",
+            "answer": "Enviamos a la España peninsular y el envío es gratis. El pedido tarda entre 7 y 12 días laborables en llegar y el precio que pagas es el final, sin gastos de aduana. Tienes 30 noches para probarla: si no te convence, escríbenos a hola@tudominio.com y te devolvemos el dinero. El envío de vuelta lo pagamos nosotros."
+          }
+        },
+        "faq_item_bedshaker": {
+          "type": "faq_item",
+          "settings": {
+            "question": "¿En qué se diferencia de un vibrador de cama?",
+            "answer": "El vibrador de cama va debajo del colchón o de la almohada y mueve la cama entera, así que también despierta a quien duerme contigo. Además necesita enchufe y cable. Nurve vibra solo en tu muñeca, no tiene cables y te la llevas de viaje sin pensarlo."
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_1",
+        "faq_item_2",
+        "faq_item_3",
+        "faq_item_4",
+        "faq_item_bedshaker",
+        "faq_item_VDrMRM",
+        "faq_item_qkPazH",
+        "faq_item_X6xKaP",
+        "faq_item_6"
+      ],
+      "settings": {
+        "heading": "Preguntas frecuentes"
+      }
+    },
+    "feature_showcase": {
+      "type": "feature-showcase",
+      "blocks": {
+        "showcase_item_1": {
+          "type": "showcase_item",
+          "settings": {
+            "title": "Cero distracciones",
+            "text": "100% sin conexión. Sin Bluetooth, wifi ni notificaciones. Un dispositivo sencillo que te ayuda a dar lo mejor de ti.",
+            "stat_1_value": "0",
+            "stat_1_label": "Distracciones",
+            "stat_2_value": "",
+            "stat_2_label": ""
+          }
+        },
+        "showcase_item_2": {
+          "type": "showcase_item",
+          "settings": {
+            "image": "shopify://shop_images/pht.png",
+            "title": "Despertar silencioso",
+            "text": "Despiértate sin molestar a tu pareja. Sin alarmas ruidosas, solo una vibración en tu muñeca que solo notas tú.",
+            "stat_1_value": "0 dB",
+            "stat_1_label": "Nivel de ruido",
+            "stat_2_value": "99%",
+            "stat_2_label": "Tasa de despertar"
+          }
+        },
+        "showcase_item_3": {
+          "type": "showcase_item",
+          "settings": {
+            "image": "shopify://shop_images/photo2.png",
+            "title": "Batería de más de 14 días",
+            "text": "Prográmala y olvídate. Hasta 14 días con una sola carga de 1 hora. Carga rápida por USB cuando la necesites.",
+            "stat_1_value": "",
+            "stat_1_label": "",
+            "stat_2_value": "USB",
+            "stat_2_label": "Carga rápida"
+          }
+        }
+      },
+      "block_order": [
+        "showcase_item_1",
+        "showcase_item_2",
+        "showcase_item_3"
+      ],
+      "disabled": true,
+      "settings": {
+        "eyebrow": "Cambia tus mañanas.",
+        "heading": "Programa, ponte, despierta"
+      }
+    },
+    "reason_wake": {
+      "type": "product-feature",
+      "settings": {
+        "eyebrow": "Despertar silencioso",
+        "heading": "Solo te despierta a ti.",
+        "body": "<p>La alarma del móvil despierta a quien duerme a tu lado. Y el vibrador de cama mueve el colchón entero y despierta a toda la casa.</p><p>Nurve vibra en tu muñeca, donde los nervios están cerca de la piel. <strong>Solo la notas tú</strong>, y quien duerme a tu lado sigue durmiendo.</p>",
+        "chips": "Sin sonido, Hasta 3 alarmas, No despierta a nadie",
+        "image_asset": "listicle-wake.webp",
+        "image_side": "right",
+        "tone": "plain"
+      }
+    },
+    "reason_offline": {
+      "type": "product-feature",
+      "settings": {
+        "eyebrow": "100% sin conexión",
+        "heading": "Sin ondas electromagnéticas de Bluetooth o wifi. Nada de notificaciones ni distracciones.",
+        "body": "<p>Los relojes inteligentes y las pulseras de actividad siguen conectados toda la noche, emitiendo ondas de Bluetooth y wifi desde un dispositivo pegado a tu piel durante 8 horas. Y si tu alarma está en el móvil, el móvil es lo primero que tocas por la mañana: apagas la alarma y ya estás metido en el correo, las noticias y 40 mensajes sin leer.</p><p>Nurve funciona <strong>100% sin conexión</strong>: no tiene Bluetooth, ni wifi, ni notificaciones, y solo hace una cosa. El móvil puede cargarse en otra habitación y tus primeros minutos del día son para ti.</p>",
+        "chips": "Sin Bluetooth ni wifi, Sin notificaciones, Sin app",
+        "image_asset": "listicle-no-emf.webp",
+        "image_side": "left",
+        "tone": "tint"
+      }
+    },
+    "reason_battery": {
+      "type": "product-feature",
+      "settings": {
+        "eyebrow": "Batería de 14 días",
+        "heading": "Dos semanas con una sola carga.",
+        "body": "<p>Un reloj inteligente hay que cargarlo casi a diario, y la noche que se te olvida, no hay alarma.</p><p>Nurve dura <strong>más de 14 días</strong> con una sola carga. Cuando toca, la enchufas directamente al cargador del móvil: sin cables propios y lista en una hora aproximadamente.</p>",
+        "chips": "Más de 14 días, Carga en 1 hora, Sin cable propio",
+        "image_asset": "listicle-battery.webp",
+        "image_side": "right",
+        "tone": "plain"
+      }
+    }
+  },
+  "order": [
+    "story_hero",
+    "split_hero",
+    "product_hero",
+    "how_it_works",
+    "reason_wake",
+    "reason_offline",
+    "reason_battery",
+    "listicle",
+    "testimonials",
+    "product_comparison",
+    "customer_reviews",
+    "product_faq",
+    "feature_showcase"
+  ]
+}

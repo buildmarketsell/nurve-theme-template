@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main_cart": {
+      "type": "main-cart",
+      "settings": {
+        "heading": "Tu carrito",
+        "shipping_note": "Impuestos y envío calculados al finalizar la compra.",
+        "empty_heading": "Tu carrito está vacío",
+        "empty_text": "Parece que todavía no has añadido nada.",
+        "continue_shopping_label": "Seguir comprando"
+      }
+    }
+  },
+  "order": [
+    "main_cart"
+  ]
+}

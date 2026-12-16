@@ -1,0 +1,179 @@
+{%- comment -%}
+  Numbered "reasons" listicle: image with number badge beside a headline and body copy.
+  Items without a picked image use their theme asset image if one is named, then fall back to
+  the product's media in order, then to the band cutout.
+{%- endcomment -%}
+
+<section class="listicle">
+  <div class="container">
+    {%- if section.settings.heading != blank -%}
+      {%- capture listicle_heading -%}{%- render 'highlight-text', text: section.settings.heading, mark_class: 'text-marker' -%}{%- endcapture -%}
+      <h2 class="listicle__heading">{{ listicle_heading | replace: ' | ', ' <br class="listicle__break"> ' }}</h2>
+    {%- endif -%}
+
+    <ol class="listicle__list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign media_index = forloop.index0
+          assign fallback_media = product.media[media_index]
+          assign is_flipped = false
+          if section.settings.alternate
+            assign flip_check = forloop.index | modulo: 2
+            if flip_check == 0
+              assign is_flipped = true
+            endif
+          endif
+        -%}
+        <li class="listicle__item{% if is_flipped %} listicle__item--flipped{% endif %}" {{ block.shopify_attributes }}>
+          <div class="listicle__media">
+            {%- assign item_number = section.settings.start_number | default: 1 | plus: forloop.index0 -%}
+            <span class="listicle__number" aria-hidden="true">{{ item_number }}</span>
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', class: 'listicle__img', sizes: '(min-width: 990px) 45vw, 100vw', alt: block.settings.title }}
+            {%- elsif block.settings.image_asset != blank -%}
+              <img class="listicle__img" src="{{ block.settings.image_asset | asset_url }}" alt="{{ block.settings.title | escape }}" width="1024" height="1024" loading="lazy">
+            {%- elsif fallback_media != blank -%}
+              {{ fallback_media.preview_image | image_url: width: 1000 | image_tag: loading: 'lazy', class: 'listicle__img', sizes: '(min-width: 990px) 45vw, 100vw', alt: block.settings.title }}
+            {%- else -%}
+              <img class="listicle__img listicle__img--cutout" src="{{ 'story-hero-product.png' | asset_url }}" alt="{{ block.settings.title | escape }}" width="994" height="1278" loading="lazy">
+            {%- endif -%}
+          </div>
+          <h3 class="listicle__title">{{ block.settings.title | escape }}</h3>
+          {%- if block.settings.body != blank -%}
+            <div class="listicle__body">{{ block.settings.body }}</div>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+<style>
+.listicle { position: relative; overflow: hidden; padding: var(--size-2xl) 0; background: var(--color-bg); color: var(--color-accent); }
+/* Background texture behind the cards: soft colour glows down the sides, and grid paper that
+   fades out towards the corners. Both sit under .container, so the cards are unchanged. */
+.listicle::before,
+.listicle::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+.listicle::before {
+  background:
+    radial-gradient(30% 14% at 6% 18%, rgba(185, 211, 238, 0.85), transparent 70%),
+    radial-gradient(28% 12% at 96% 42%, rgba(243, 220, 203, 0.9), transparent 70%),
+    radial-gradient(26% 12% at 4% 68%, rgba(224, 197, 143, 0.5), transparent 70%),
+    radial-gradient(30% 12% at 94% 90%, rgba(185, 211, 238, 0.8), transparent 70%);
+  filter: blur(20px);
+}
+.listicle::after {
+  background-image:
+    linear-gradient(to right, rgba(29, 29, 31, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 29, 31, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 60%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 60%, transparent 100%);
+}
+.listicle > .container { position: relative; z-index: 1; }
+.listicle__heading {
+  text-align: center;
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1.05;
+  letter-spacing: var(--heading-tracking);
+  max-width: 18em;
+  margin: 0 auto var(--size-2xl);
+  text-wrap: balance;
+}
+/* Spanish heading is longer: a smaller size and wider measure keep it to two lines on tablet and desktop. */
+@media (min-width: 750px) {
+  .listicle__heading:lang(es) { font-size: clamp(28px, 3.4vw, 48px); max-width: 22em; }
+}
+/* Forced heading break is ignored on phones, where the heading wraps on its own. */
+@media (max-width: 749px) { .listicle__break { display: none; } }
+.listicle__list { list-style: none; display: flex; flex-direction: column; gap: var(--size-lg); }
+
+/* Each item is a white card with a thin border; the image runs flush to the card edges. */
+.listicle__item {
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+/* Mobile: headline, then image, then body copy. */
+.listicle__title { order: 1; color: var(--color-heading-soft); font-family: var(--font-body); font-weight: 600; word-spacing: normal; padding: var(--size-lg) var(--size-lg) var(--size-md); font-size: clamp(26px, 2.8vw, 40px); line-height: 1.1; letter-spacing: -0.025em; }
+.listicle__media { order: 2; position: relative; }
+.listicle__body { order: 3; padding: var(--size-lg); }
+
+.listicle__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: var(--color-surface);
+}
+.listicle__img--cutout { object-fit: contain; padding: var(--size-xl); }
+.listicle__number {
+  position: absolute;
+  top: var(--size-md);
+  left: var(--size-md);
+  z-index: 1;
+  width: 48px; height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-highlight);
+  font-family: var(--font-heading);
+  font-size: 26px;
+  line-height: 1;
+}
+.listicle__body { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.6; font-weight: 400; color: var(--color-text); }
+.listicle__body p + p { margin-top: var(--size-md); }
+.listicle__body strong { font-weight: 600; }
+
+/* Desktop: image fills the left third of the card at full height, text centered on the right. */
+@media (min-width: 990px) {
+  .listicle { padding: var(--size-3xl) 0; }
+  .listicle__list { gap: var(--size-xl); }
+  .listicle__item {
+    display: grid;
+    grid-template-columns: 34fr 66fr;
+    grid-template-rows: 1fr auto auto 1fr;
+    min-height: 420px;
+  }
+  .listicle__media { grid-column: 1; grid-row: 1 / -1; }
+  .listicle__img { height: 100%; aspect-ratio: auto; }
+  .listicle__title { grid-column: 2; grid-row: 2; padding: var(--size-xl) var(--size-xl) var(--size-md); }
+  .listicle__body { grid-column: 2; grid-row: 3; padding: 0 var(--size-xl) var(--size-xl); }
+  .listicle__number { top: var(--size-lg); left: var(--size-lg); width: 56px; height: 56px; font-size: 30px; }
+  .listicle__item--flipped { grid-template-columns: 66fr 34fr; }
+  .listicle__item--flipped .listicle__media { grid-column: 2; }
+  .listicle__item--flipped .listicle__title,
+  .listicle__item--flipped .listicle__body { grid-column: 1; }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Listicle",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "5 Reasons Heavy Sleepers Switch To Nurve", "info": "Wrap words in [brackets] to highlight them. Type ' | ' (with spaces) to force a line break on tablet and desktop." },
+    { "type": "checkbox", "id": "alternate", "label": "Alternate image side", "default": false },
+    { "type": "number", "id": "start_number", "label": "First item number", "default": 1, "info": "Use when one list is split into several sections." }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Defaults to the product image in the same position." },
+        { "type": "text", "id": "image_asset", "label": "Theme asset image", "info": "File name of a square image in the theme's assets folder, e.g. listicle-wake.webp. Used when no image is picked above." },
+        { "type": "text", "id": "title", "label": "Headline" },
+        { "type": "richtext", "id": "body", "label": "Text" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "Listicle" }]
+}
+{% endschema %}

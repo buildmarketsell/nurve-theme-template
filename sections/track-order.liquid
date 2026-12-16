@@ -1,0 +1,67 @@
+{%- comment -%}
+  "Sigue tu pedido" page: tells customers to sign in with the email they ordered with, then sends
+  them to Shopify customer accounts, where each order shows its status and tracking number.
+{%- endcomment -%}
+
+<section class="track-order section-spacing">
+  <div class="container track-order__inner">
+    {%- if section.settings.heading != blank -%}
+      <h1 class="section-heading track-order__heading">{{ section.settings.heading | escape }}</h1>
+    {%- endif -%}
+    {%- if section.settings.intro != blank -%}
+      <p class="track-order__intro">{{ section.settings.intro | escape }}</p>
+    {%- endif -%}
+
+    <ol class="track-order__steps">
+      {%- for block in section.blocks -%}
+        <li class="track-order__step" {{ block.shopify_attributes }}>
+          <span class="track-order__number" aria-hidden="true">{{ forloop.index }}</span>
+          <span>{{ block.settings.text | escape }}</span>
+        </li>
+      {%- endfor -%}
+    </ol>
+
+    {%- if section.settings.button_text != blank -%}
+      <a class="btn btn--primary track-order__button" href="{{ routes.account_url }}">{{ section.settings.button_text | escape }}</a>
+    {%- endif -%}
+
+    {%- if section.settings.help_text != blank -%}
+      <p class="track-order__help">
+        {{ section.settings.help_text | escape }}
+        {%- if section.settings.help_link_text != blank %}
+          <a href="{{ section.settings.help_link | default: '/pages/contact' }}">{{ section.settings.help_link_text | escape }}</a>
+        {%- endif -%}
+      </p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.track-order__inner { max-width: 640px; text-align: center; }
+.track-order__heading { margin-bottom: var(--size-md); }
+.track-order__intro { margin: 0 auto var(--size-xl); font-size: 18px; line-height: 1.5; color: var(--color-text-muted); }
+.track-order__steps { display: flex; flex-direction: column; gap: var(--size-md); margin: 0 0 var(--size-xl); padding: 0; list-style: none; text-align: left; }
+.track-order__step { display: flex; align-items: flex-start; gap: var(--size-md); padding: var(--size-md); border-radius: var(--radius-md); background: var(--color-surface); font-size: 16px; line-height: 1.5; }
+.track-order__number { flex: 0 0 32px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-full); background: var(--color-text); color: var(--color-text-inverse); font-weight: 700; }
+.track-order__button { min-width: 260px; }
+.track-order__help { margin-top: var(--size-lg); font-size: 15px; color: var(--color-text-muted); }
+.track-order__help a { color: var(--color-text); text-decoration: underline; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Track order",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Sigue tu pedido" },
+    { "type": "textarea", "id": "intro", "label": "Intro" },
+    { "type": "text", "id": "button_text", "label": "Button text", "default": "Ver mi pedido", "info": "Opens the customer account, where orders and tracking appear." },
+    { "type": "text", "id": "help_text", "label": "Help text" },
+    { "type": "text", "id": "help_link_text", "label": "Help link text" },
+    { "type": "url", "id": "help_link", "label": "Help link", "info": "Defaults to the contact page." }
+  ],
+  "blocks": [
+    { "type": "step", "name": "Step", "settings": [ { "type": "text", "id": "text", "label": "Text" } ] }
+  ],
+  "presets": [ { "name": "Track order" } ]
+}
+{% endschema %}

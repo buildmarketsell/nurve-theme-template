@@ -1,0 +1,42 @@
+{%- comment -%}
+  Countdown to a real offer deadline. Hidden when no end date is set or once it has passed.
+  Params: label, end_at (text "YYYY-MM-DD HH:MM", store time zone)
+{%- endcomment -%}
+{%- if end_at != blank -%}
+  {%- assign end_epoch = end_at | date: '%s' | plus: 0 -%}
+  {%- assign now_epoch = 'now' | date: '%s' | plus: 0 -%}
+  {%- if end_epoch > now_epoch -%}
+    <p class="offer-countdown" data-offer-end="{{ end_epoch }}">
+      <span class="offer-countdown__label">{{ label | escape }}</span>
+      <span class="offer-countdown__sep" aria-hidden="true"></span>
+      <span class="offer-countdown__time" role="timer" aria-live="off">
+        <span data-unit="h">00</span> : <span data-unit="m">00</span> : <span data-unit="s">00</span>
+      </span>
+    </p>
+
+    <style>
+    .offer-countdown { display: flex; align-items: center; justify-content: center; gap: var(--size-md); font-size: 16px; font-weight: 600; color: var(--color-text); }
+    .offer-countdown__sep { width: 1.5px; height: 20px; background: var(--color-border); }
+    .offer-countdown__time { font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: var(--color-sale); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+    </style>
+
+    <script>
+    (function() {
+      const el = document.querySelector('[data-offer-end]');
+      if (!el) return;
+      const endMs = Number(el.dataset.offerEnd) * 1000;
+      const units = { h: el.querySelector('[data-unit="h"]'), m: el.querySelector('[data-unit="m"]'), s: el.querySelector('[data-unit="s"]') };
+      const pad = n => String(n).padStart(2, '0');
+      function tick() {
+        const left = Math.max(0, Math.floor((endMs - Date.now()) / 1000));
+        if (left === 0) { el.hidden = true; clearInterval(timer); return; }
+        units.h.textContent = pad(Math.floor(left / 3600));
+        units.m.textContent = pad(Math.floor((left % 3600) / 60));
+        units.s.textContent = pad(left % 60);
+      }
+      const timer = setInterval(tick, 1000);
+      tick();
+    })();
+    </script>
+  {%- endif -%}
+{%- endif -%}

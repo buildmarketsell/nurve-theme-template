@@ -1,0 +1,55 @@
+{% doc %}
+  Header for funnel templates: the centred NURVE wordmark, with an optional black guarantee bar above it.
+  Nothing in it is a link or a button, so visitors stay on the offer.
+
+  @param {string} [guarantee] - Text in the black bar
+{% enddoc %}
+
+<div class="funnel-header">
+  {%- if guarantee != blank -%}
+    <div class="funnel-header__bar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      <span>{{ guarantee | escape }}</span>
+    </div>
+  {%- endif -%}
+  <div class="funnel-header__brand">
+    <span class="funnel-header__logo">NURVE</span>
+  </div>
+</div>
+
+<style>
+  .funnel-header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 16px;
+    background: var(--color-promo-bg);
+    color: var(--color-promo-text);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-align: center;
+  }
+  .funnel-header__bar svg { flex-shrink: 0; }
+  .funnel-header__brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 60px;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+  }
+  @media (max-width: 767px) { .funnel-header__brand { height: 48px; } .funnel-header__logo { font-size: 21px; } }
+  .funnel-header__logo {
+    font-family: var(--font-body);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    color: var(--color-text);
+    text-transform: uppercase;
+    user-select: none;
+  }
+</style>

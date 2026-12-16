@@ -1,0 +1,150 @@
+<section class="about-hero">
+  <div class="container about-hero__inner">
+    <div class="about-hero__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="section-eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h1 class="about-hero__heading">{{ section.settings.heading }}</h1>
+      {%- if section.settings.text != blank -%}
+        <p class="about-hero__text">{{ section.settings.text }}</p>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.image != blank -%}
+      <div class="about-hero__media">
+        {{- section.settings.image | image_url: width: 800 | image_tag: loading: 'eager', class: 'about-hero__img', alt: section.settings.heading -}}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<section class="about-values section-spacing">
+  <div class="container">
+    <div class="about-values__grid">
+      {%- for block in section.blocks -%}
+        <div class="about-value-card" {{ block.shopify_attributes }}>
+          <span class="about-value-card__number">0{{ forloop.index }}</span>
+          <h3 class="about-value-card__title">{{ block.settings.title }}</h3>
+          <p class="about-value-card__text">{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.about-hero {
+  background: var(--color-surface);
+  padding: var(--size-3xl) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.about-hero__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--size-2xl);
+  align-items: center;
+}
+@media (min-width: 768px) { .about-hero__inner { grid-template-columns: 1fr 1fr; } }
+
+.about-hero__content { display: flex; flex-direction: column; gap: var(--size-lg); }
+.about-hero__heading {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.about-hero__text {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+  max-width: 460px;
+}
+.about-hero__media { border-radius: var(--radius-lg); overflow: hidden; }
+.about-hero__img { width: 100%; height: auto; }
+
+.about-values__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--size-xl);
+}
+@media (min-width: 640px) { .about-values__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .about-values__grid { grid-template-columns: repeat(3, 1fr); } }
+
+.about-value-card {
+  padding: var(--size-xl);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-md);
+}
+.about-value-card__number {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--color-border);
+  line-height: 1;
+}
+.about-value-card__title { font-size: 18px; font-weight: 700; }
+.about-value-card__text { font-size: 14px; line-height: 1.7; color: var(--color-text-muted); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "About hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "About Nurve"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "We built the alarm clock you actually want to wake up to"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Intro text",
+      "default": "Nurve was built for professionals who understand that recovery is a performance variable — and that the way you wake up shapes the entire day."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Value",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Science-backed"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Every product decision is informed by sleep science and human performance research."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "About hero",
+      "blocks": [
+        { "type": "value", "settings": { "title": "Science-backed", "text": "Every product decision is informed by sleep science and human performance research." } },
+        { "type": "value", "settings": { "title": "Made for professionals", "text": "Built for people who treat their body like a high-performance system, not just consumers." } },
+        { "type": "value", "settings": { "title": "Honest by default", "text": "No fake reviews, no inflated numbers. We let the product — and our customers — speak." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

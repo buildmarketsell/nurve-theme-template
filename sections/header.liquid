@@ -1,0 +1,380 @@
+{%- if section.settings.promo_text != blank -%}
+{%- comment -%}
+  Two identical groups scroll by exactly one group width (-50%), so the loop is seamless.
+  Each group repeats the text enough times to stay wider than any viewport.
+{%- endcomment -%}
+{%- assign promo_repeats = 8 -%}
+<div class="promo-banner" role="banner" aria-label="{{ 'header.promo_label' | t }}">
+  <div class="promo-banner__track">
+    {%- for group_index in (1..2) -%}
+      <div class="promo-banner__group"{% if group_index > 1 %} aria-hidden="true"{% endif %}>
+        {%- for i in (1..promo_repeats) -%}
+          <span class="promo-banner__item"{% if i > 1 %} aria-hidden="true"{% endif %}>{{ section.settings.promo_text }}</span>
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+{%- endif -%}
+
+<header class="site-header" id="site-header">
+  <div class="container site-header__inner">
+    <a href="{{ routes.root_url }}" class="site-header__logo" aria-label="{{ shop.name }}">
+      <span class="site-header__logo-text">NURVE</span>
+    </a>
+
+    <nav class="site-header__nav" aria-label="{{ 'header.main_navigation' | t }}">
+      <ul class="site-header__nav-list">
+        {%- for link in linklists[section.settings.menu].links -%}
+          <li class="site-header__nav-item {%- if link.links.size > 0 %} has-dropdown{%- endif -%}">
+            <a href="{{ link.url }}" class="site-header__nav-link {%- if link.active %} is-active{%- endif -%}">
+              {{- link.title -}}
+              {%- if link.links.size > 0 -%}
+                <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              {%- endif -%}
+            </a>
+            {%- if link.links.size > 0 -%}
+              <ul class="site-header__dropdown">
+                {%- for child in link.links -%}
+                  <li><a href="{{ child.url }}" class="site-header__dropdown-link">{{ child.title }}</a></li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <button class="site-header__search-btn" aria-label="{{ 'header.search' | t }}" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="site-header__account-btn" aria-label="{{ 'header.account' | t }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+      {%- endif -%}
+
+      <a href="{{ routes.cart_url }}" class="site-header__cart-btn" data-cart-open aria-label="{{ 'header.cart_with_count' | t: count: cart.item_count }}">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        {%- if cart.item_count > 0 -%}
+          <span class="site-header__cart-count" aria-hidden="true">{{ cart.item_count }}</span>
+        {%- endif -%}
+      </a>
+
+      <button class="site-header__mobile-toggle" aria-label="{{ 'header.open_menu' | t }}" aria-expanded="false" aria-controls="mobile-nav" type="button">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobile-nav" aria-label="{{ 'header.mobile_navigation' | t }}" aria-hidden="true">
+  <div class="mobile-nav__header">
+    <a href="{{ routes.root_url }}" class="site-header__logo-text">{{ shop.name }}</a>
+    <button class="mobile-nav__close" aria-label="{{ 'header.close_menu' | t }}" type="button">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <ul class="mobile-nav__list">
+    {%- for link in linklists[section.settings.menu].links -%}
+      <li class="mobile-nav__item">
+        <a href="{{ link.url }}" class="mobile-nav__link">{{ link.title }}</a>
+        {%- if link.links.size > 0 -%}
+          <ul class="mobile-nav__sub">
+            {%- for child in link.links -%}
+              <li><a href="{{ child.url }}" class="mobile-nav__sub-link">{{ child.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+  <div class="mobile-nav__footer">
+    <a href="{{ routes.cart_url }}" class="btn btn--primary" style="width:100%">{{ 'header.view_cart' | t: count: cart.item_count }}</a>
+  </div>
+</nav>
+<div class="mobile-nav__overlay" aria-hidden="true"></div>
+
+{% stylesheet %}
+.promo-banner {
+  background: var(--color-promo-bg);
+  color: var(--color-promo-text);
+  height: var(--promo-height);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.promo-banner__track {
+  display: flex;
+  flex-shrink: 0;
+  white-space: nowrap;
+  will-change: transform;
+  animation: promo-scroll var(--promo-duration, 120s) linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .promo-banner__track { animation: none; }
+}
+.promo-banner__group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+.promo-banner__item {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  margin-right: 64px;
+}
+.promo-banner__item::before {
+  content: '✦';
+  margin-right: 64px;
+  opacity: 0.5;
+}
+@keyframes promo-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-bg);
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-lg);
+  width: 100%;
+}
+
+.site-header__logo { display: flex; align-items: center; flex-shrink: 0; margin-right: 38px; }
+.site-header__logo-img { height: 56px; width: auto; }
+.site-header__logo-text {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  text-transform: uppercase;
+}
+
+.site-header__nav { display: none; }
+@media (min-width: 1024px) { .site-header__nav { display: block; } }
+
+.site-header__nav-list {
+  display: flex;
+  align-items: center;
+  gap: var(--size-xl);
+}
+.site-header__nav-item { position: relative; }
+.site-header__nav-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  transition: color var(--transition);
+  padding: 4px 0;
+}
+.site-header__nav-link:hover,
+.site-header__nav-link.is-active { color: var(--color-text); }
+
+.site-header__dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  min-width: 180px;
+  padding: var(--size-sm) 0;
+  z-index: 10;
+}
+.site-header__nav-item.has-dropdown:hover .site-header__dropdown { display: block; }
+.site-header__dropdown-link {
+  display: block;
+  padding: 10px var(--size-md);
+  font-size: 14px;
+  color: var(--color-text-muted);
+  transition: color var(--transition), background var(--transition);
+}
+.site-header__dropdown-link:hover {
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--size-md);
+}
+.site-header__search-btn,
+.site-header__account-btn,
+.site-header__cart-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+  transition: opacity var(--transition);
+  position: relative;
+}
+.site-header__search-btn:hover,
+.site-header__account-btn:hover,
+.site-header__cart-btn:hover { opacity: 0.6; }
+
+.site-header__cart-count {
+  position: absolute;
+  top: -6px; right: -8px;
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+  font-size: 10px;
+  font-weight: 700;
+  width: 17px; height: 17px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.site-header__mobile-toggle { display: flex; }
+@media (min-width: 1024px) { .site-header__mobile-toggle { display: none; } }
+
+.mobile-nav {
+  position: fixed;
+  top: 0; right: 0;
+  width: min(320px, 90vw);
+  height: 100%;
+  background: var(--color-bg);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-lg);
+}
+.mobile-nav.is-open { transform: translateX(0); }
+
+.mobile-nav__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--size-md) var(--size-lg);
+  border-bottom: 1px solid var(--color-border);
+  height: var(--header-height);
+}
+.mobile-nav__close {
+  display: flex;
+  align-items: center;
+  color: var(--color-text);
+}
+.mobile-nav__list { flex: 1; overflow-y: auto; padding: var(--size-md) 0; }
+.mobile-nav__link {
+  display: block;
+  padding: 14px var(--size-lg);
+  font-size: 16px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--color-border);
+}
+.mobile-nav__sub { padding-left: var(--size-lg); }
+.mobile-nav__sub-link {
+  display: block;
+  padding: 10px var(--size-md);
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+.mobile-nav__footer { padding: var(--size-lg); border-top: 1px solid var(--color-border); }
+
+.mobile-nav__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 199;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.mobile-nav__overlay.is-visible { opacity: 1; pointer-events: all; }
+{% endstylesheet %}
+
+{% javascript %}
+(function() {
+  const track = document.querySelector('.promo-banner__track');
+  const group = track ? track.querySelector('.promo-banner__group') : null;
+
+  if (track && group) {
+    // Keep a constant scroll speed (px per second) whatever the text length.
+    const PROMO_SPEED = 50;
+    const setPromoDuration = () => {
+      track.style.setProperty('--promo-duration', (group.offsetWidth / PROMO_SPEED) + 's');
+    };
+    setPromoDuration();
+    if (document.fonts) document.fonts.ready.then(setPromoDuration);
+  }
+
+  const toggle = document.querySelector('.site-header__mobile-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  const overlay = document.querySelector('.mobile-nav__overlay');
+  const closeBtn = document.querySelector('.mobile-nav__close');
+
+  function openNav() {
+    mobileNav.classList.add('is-open');
+    overlay.classList.add('is-visible');
+    mobileNav.setAttribute('aria-hidden', 'false');
+    toggle.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeNav() {
+    mobileNav.classList.remove('is-open');
+    overlay.classList.remove('is-visible');
+    mobileNav.setAttribute('aria-hidden', 'true');
+    toggle.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  toggle.addEventListener('click', openNav);
+  closeBtn.addEventListener('click', closeNav);
+  overlay.addEventListener('click', closeNav);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNav(); });
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "text",
+      "id": "promo_text",
+      "label": "Promotional banner text",
+      "default": "Free shipping on all orders  |  30-day money back guarantee  |  10,000+ happy customers"
+    }
+  ]
+}
+{% endschema %}

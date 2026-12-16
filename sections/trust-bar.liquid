@@ -1,0 +1,114 @@
+<section class="trust-bar">
+  <div class="container trust-bar__inner">
+    <div class="trust-bar__stat">
+      <span class="trust-bar__stat-value">{{ section.settings.stat_1_value }}</span>
+      <span class="trust-bar__stat-label">{{ section.settings.stat_1_label }}</span>
+    </div>
+    <div class="trust-bar__divider" aria-hidden="true"></div>
+    <div class="trust-bar__stat">
+      <div class="trust-bar__stars" aria-hidden="true">
+        {%- for i in (1..5) -%}
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        {%- endfor -%}
+      </div>
+      <span class="trust-bar__stat-label">{{ section.settings.stat_2_label }}</span>
+    </div>
+    <div class="trust-bar__divider" aria-hidden="true"></div>
+    <div class="trust-bar__stat">
+      <span class="trust-bar__stat-value">{{ section.settings.stat_3_value }}</span>
+      <span class="trust-bar__stat-label">{{ section.settings.stat_3_label }}</span>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.trust-bar {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--size-lg) 0;
+}
+.trust-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-lg) var(--size-xl);
+}
+.trust-bar__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+.trust-bar__stat-value {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+.trust-bar__stat-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.trust-bar__stars {
+  display: flex;
+  gap: 2px;
+  color: var(--color-star);
+  margin-bottom: 2px;
+}
+.trust-bar__divider {
+  width: 1px;
+  height: 32px;
+  background: var(--color-border);
+  display: none;
+}
+@media (min-width: 640px) { .trust-bar__divider { display: block; } }
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Trust bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "stat_1_value",
+      "label": "Stat 1 value",
+      "default": "10,000+"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_label",
+      "label": "Stat 1 label",
+      "default": "Happy Customers"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_label",
+      "label": "Star rating label",
+      "default": "4.7 / 5 Average Rating"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_value",
+      "label": "Stat 3 value",
+      "default": "30-Day"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_label",
+      "label": "Stat 3 label",
+      "default": "Money-Back Guarantee"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust bar"
+    }
+  ]
+}
+{% endschema %}

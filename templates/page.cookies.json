@@ -1,0 +1,83 @@
+{
+  "sections": {
+    "cookie_policy": {
+      "type": "legal-notice",
+      "blocks": {
+        "clause_1": {
+          "type": "clause",
+          "settings": {
+            "title": "1. Qué son las cookies",
+            "text": "<p>Las cookies son pequeños archivos que un sitio web guarda en tu navegador para recordar información entre una página y otra, por ejemplo qué llevas en el carrito. En esta política usamos la palabra cookies también para tecnologías parecidas, como el almacenamiento local del navegador.</p>"
+          }
+        },
+        "clause_2": {
+          "type": "clause",
+          "settings": {
+            "title": "2. Quién las utiliza",
+            "text": "<p>El responsable de este sitio es el titular identificado en el <a href=\"/pages/aviso-legal\">Aviso legal</a>. La tienda funciona con la plataforma Shopify, que instala la mayoría de las cookies descritas aquí como proveedor nuestro.</p>"
+          }
+        },
+        "clause_3": {
+          "type": "clause",
+          "settings": {
+            "title": "3. Cookies necesarias",
+            "text": "<p>Hacen que la tienda funcione y no necesitan tu consentimiento. Sin ellas no podrías añadir productos al carrito ni pagar.</p><ul><li><strong>_shopify_essential</strong>: sesión, seguridad y funcionamiento del carrito y del pago. Hasta 1 año.</li><li><strong>cart, cart_currency</strong>: contenido del carrito y moneda. Hasta 1 mes.</li><li><strong>localization</strong>: país e idioma de la tienda. 1 año.</li><li><strong>secure_customer_sig</strong>: inicio de sesión del cliente. 1 año.</li><li><strong>_tracking_consent</strong>: guarda tu elección sobre las cookies. 1 año.</li><li><strong>keep_alive</strong>: mantiene la sesión activa. 30 minutos.</li></ul>"
+          }
+        },
+        "clause_4": {
+          "type": "clause",
+          "settings": {
+            "title": "4. Cookies de análisis",
+            "text": "<p>Nos ayudan a saber cuántas personas visitan la tienda y qué páginas funcionan mejor. Solo se activan si las aceptas.</p><ul><li><strong>_shopify_analytics, _shopify_y</strong>: identificador anónimo del navegador para las estadísticas de Shopify. Hasta 1 año.</li><li><strong>_shopify_s, _shopify_sa_t, _shopify_sa_p</strong>: datos de la visita en curso y de su origen. 30 minutos.</li><li><strong>_landing_page, _orig_referrer</strong>: primera página visitada y sitio desde el que llegaste. 2 semanas.</li></ul>"
+          }
+        },
+        "clause_5": {
+          "type": "clause",
+          "settings": {
+            "title": "5. Cookies de publicidad",
+            "text": "<p>Sirven para medir el resultado de los anuncios y mostrarte publicidad relacionada con lo que has visto. Solo se activan si las aceptas.</p><ul><li><strong>_shopify_marketing</strong>: atribución de campañas en Shopify. Hasta 1 año.</li></ul><p>A fecha de esta política no hay píxeles publicitarios de terceros instalados. Si incorporamos alguno, como el de Meta, lo añadiremos a esta lista antes de activarlo y solo se cargará con tu consentimiento.</p>"
+          }
+        },
+        "clause_6": {
+          "type": "clause",
+          "settings": {
+            "title": "6. Cómo aceptar, rechazar o cambiar tu elección",
+            "text": "<p>En tu primera visita aparece un aviso con el que puedes aceptar todas las cookies, rechazarlas o elegir por categorías. Rechazarlas es igual de fácil que aceptarlas y no te impide comprar.</p><p>Puedes cambiar de opinión cuando quieras con el enlace «Preferencias de cookies» que encontrarás al pie de todas las páginas. Los navegadores también permiten bloquear las cookies desde sus ajustes de privacidad; si bloqueas las necesarias, el carrito y el pago pueden dejar de funcionar.</p>"
+          }
+        },
+        "clause_7": {
+          "type": "clause",
+          "settings": {
+            "title": "7. Transferencias fuera de la Unión Europea",
+            "text": "<p>Shopify puede tratar datos en Canadá y Estados Unidos. Lo hace con las garantías que exige el RGPD: decisiones de adecuación de la Comisión Europea y cláusulas contractuales tipo.</p>"
+          }
+        },
+        "clause_8": {
+          "type": "clause",
+          "settings": {
+            "title": "8. Más información",
+            "text": "<p>La <a href=\"/policies/privacy-policy\">Política de privacidad</a> explica cómo tratamos tus datos personales y cómo ejercer tus derechos. Para cualquier duda sobre las cookies, escríbenos a <a href=\"mailto:hola@tudominio.com\">hola@tudominio.com</a>.</p><p>Actualizaremos esta política cuando cambien las cookies que usamos.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "clause_1",
+        "clause_2",
+        "clause_3",
+        "clause_4",
+        "clause_5",
+        "clause_6",
+        "clause_7",
+        "clause_8"
+      ],
+      "settings": {
+        "heading": "Política de cookies",
+        "updated": "Última actualización: 13 de octubre de 2026",
+        "intro": "<p>Esta política explica qué cookies utiliza este sitio web, para qué sirven y cómo puedes aceptarlas o rechazarlas, conforme al artículo 22.2 de la Ley 34/2002 (LSSI-CE) y al Reglamento (UE) 2016/679 (RGPD).</p>"
+      }
+    }
+  },
+  "order": [
+    "cookie_policy"
+  ]
+}

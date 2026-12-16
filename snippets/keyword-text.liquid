@@ -1,0 +1,61 @@
+{% doc %}
+  Escapes text, underlines [bracketed] words in rotating accent colours and swaps icon tokens
+  ({moon} {wave} {bell-off} {band} {wifi-off} {screen-off} {bed} {person} {shield}) for inline icons. Output is inline, so wrap it in a <p>.
+
+  @param {string} text - Copy with [keywords] and optional icon tokens
+
+  @example
+  <p>{% render 'keyword-text', text: section.settings.subheadline %}</p>
+{% enddoc %}
+
+{%- liquid
+  capture icon_moon
+    render 'inline-icon', name: 'moon'
+  endcapture
+  capture icon_wave
+    render 'inline-icon', name: 'wave'
+  endcapture
+  capture icon_bell_off
+    render 'inline-icon', name: 'bell-off'
+  endcapture
+  capture icon_band
+    render 'inline-icon', name: 'band'
+  endcapture
+  capture icon_wifi_off
+    render 'inline-icon', name: 'wifi-off'
+  endcapture
+  capture icon_screen_off
+    render 'inline-icon', name: 'screen-off'
+  endcapture
+  capture icon_bed
+    render 'inline-icon', name: 'bed'
+  endcapture
+  capture icon_person
+    render 'inline-icon', name: 'person'
+  endcapture
+  capture icon_shield
+    render 'inline-icon', name: 'shield'
+  endcapture
+  capture marked
+    render 'highlight-text', text: text, mark_class: 'keyword-text'
+  endcapture
+  assign marked = marked | replace: '{moon}', icon_moon | replace: '{wave}', icon_wave | replace: '{bell-off}', icon_bell_off | replace: '{band}', icon_band | replace: '{wifi-off}', icon_wifi_off | replace: '{screen-off}', icon_screen_off | replace: '{bed}', icon_bed | replace: '{person}', icon_person | replace: '{shield}', icon_shield
+-%}
+{{- marked -}}
+
+{% stylesheet %}
+/* Key words: text colour with a thick underline that cycles through four accent colours. */
+.keyword-text {
+  background: none;
+  color: var(--color-text);
+  text-decoration-line: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--color-marker);
+  text-decoration-skip-ink: none;
+  white-space: nowrap;
+}
+.keyword-text:nth-of-type(4n + 2) { text-decoration-color: var(--color-buy); }
+.keyword-text:nth-of-type(4n + 3) { text-decoration-color: var(--color-sale); }
+.keyword-text:nth-of-type(4n + 4) { text-decoration-color: var(--color-accent-soft); }
+{% endstylesheet %}

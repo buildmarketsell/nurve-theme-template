@@ -1,0 +1,226 @@
+{%- comment -%}
+  Direct-response story hero for product pages: hook headline, problem/solution copy,
+  benefit bullets and full-bleed media. Wrap a word in [brackets] in the headline to highlight it.
+{%- endcomment -%}
+
+{%- liquid
+  assign media_fit_class = 'story-hero__media--' | append: section.settings.media_fit
+-%}
+
+<section class="story-hero">
+  {%- render 'announcement-bar', text: section.settings.announcement -%}
+
+  <div class="story-hero__inner">
+    <div class="story-hero__content">
+      {%- if section.settings.rating_text != blank -%}
+        <div class="story-hero__rating">
+          <span class="story-hero__stars" aria-hidden="true">
+            {%- for i in (1..5) -%}
+              <svg viewBox="0 0 20 20" width="18" height="18"><path fill="currentColor" d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.9z"/></svg>
+            {%- endfor -%}
+          </span>
+          <span class="story-hero__rating-text">{{ section.settings.rating_text | escape }}</span>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.headline != blank -%}
+        <h2 class="story-hero__headline">{%- render 'highlight-text', text: section.settings.headline, mark_class: 'story-hero__mark' -%}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.body != blank -%}
+        <div class="story-hero__body">{{ section.settings.body }}</div>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="story-hero__bullets">
+          {%- for block in section.blocks -%}
+            <li class="story-hero__bullet" {{ block.shopify_attributes }}>
+              <svg class="story-hero__check" viewBox="0 0 28 28" width="24" height="24" aria-hidden="true">
+                <circle cx="14" cy="14" r="12.5" fill="var(--color-highlight)" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M9 14.5l3.2 3.2L19 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>{{ block.settings.text | escape }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <div class="story-hero__media {{ media_fit_class }}">
+      {%- if section.settings.video != blank -%}
+        {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, class: 'story-hero__asset' }}
+      {%- elsif section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1600 | image_tag: class: 'story-hero__asset', loading: 'eager', sizes: '(min-width: 990px) 50vw, 100vw', alt: product.title }}
+      {%- else -%}
+        <img class="story-hero__asset" src="{{ 'story-hero-product.png' | asset_url }}" alt="{{ product.title | escape }}" width="994" height="1278" loading="eager">
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<style>
+.story-hero {
+  background: var(--color-bg);
+  color: var(--color-accent);
+}
+.story-hero__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.story-hero__content {
+  padding: var(--size-xl) var(--container-pad);
+}
+.story-hero__rating {
+  display: flex;
+  align-items: center;
+  gap: var(--size-sm);
+  margin-bottom: var(--size-md);
+}
+.story-hero__stars { display: inline-flex; gap: 2px; color: var(--color-star); }
+.story-hero__rating-text {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.story-hero__headline {
+  font-size: clamp(36px, 4.4vw, 64px);
+  line-height: 1;
+  letter-spacing: var(--heading-tracking);
+  margin-bottom: var(--size-lg);
+}
+.story-hero__mark {
+  background: var(--color-marker);
+  color: inherit;
+  border-radius: var(--radius-lg);
+  padding: 0 0.08em;
+}
+.story-hero__body {
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.55;
+  font-weight: 400;
+  max-width: 34em;
+}
+.story-hero__body p + p { margin-top: var(--size-lg); }
+.story-hero__bullets {
+  list-style: none;
+  margin-top: var(--size-lg);
+  display: grid;
+  gap: var(--size-md);
+}
+.story-hero__bullet {
+  display: flex;
+  align-items: center;
+  gap: var(--size-md);
+  font-size: 16px;
+  font-weight: 600;
+}
+.story-hero__check { flex-shrink: 0; }
+.story-hero__media { position: relative; overflow: hidden; }
+.story-hero__asset {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.story-hero__media--contain .story-hero__asset {
+  object-fit: contain;
+  padding: var(--size-xl);
+}
+/* Mobile: flatten the content column so the image can sit between the headline and the body copy. */
+@media (max-width: 989px) {
+  /* minmax(0, 1fr) stops the column growing past the screen when a child is wider than the viewport. */
+  .story-hero__inner { padding: var(--size-lg) 0 var(--size-xl); grid-template-columns: minmax(0, 1fr); }
+  .story-hero__headline { font-size: clamp(30px, 8.4vw, 40px); line-height: 1.05; margin-bottom: var(--size-md); }
+  .story-hero__mark { border-radius: var(--radius-sm); padding: 0 0.1em; }
+  .story-hero__content { display: contents; }
+  .story-hero__rating,
+  .story-hero__headline,
+  .story-hero__body,
+  .story-hero__bullets { padding-inline: var(--container-pad); }
+  .story-hero__rating { order: 1; }
+  .story-hero__headline { order: 2; }
+  .story-hero__media { order: 3; margin-bottom: var(--size-lg); }
+  .story-hero__body { order: 4; }
+  .story-hero__bullets { order: 5; }
+  .story-hero__asset { aspect-ratio: 1 / 1; }
+  .story-hero__media--contain .story-hero__asset { aspect-ratio: 4 / 3; padding: 0 var(--size-lg); }
+}
+
+@media (min-width: 990px) {
+  .story-hero__inner { grid-template-columns: 55fr 45fr; min-height: 64vh; padding: var(--size-xl) 0; }
+  .story-hero__content {
+    align-self: center;
+    padding: var(--size-xl) var(--size-xl) var(--size-xl) max(var(--container-pad), calc((100vw - var(--container-max)) / 2 + var(--container-pad)));
+  }
+  .story-hero__asset { position: absolute; inset: 0; aspect-ratio: auto; }
+  /* Product cutout: no inner padding and bleeds into the section's vertical spacing so the band reads
+     as large as the text block. Right padding matches the container edge to keep it on the page grid. */
+  .story-hero__media--contain { overflow: visible; }
+  .story-hero__media--contain .story-hero__asset {
+    top: calc(var(--size-xl) * -1);
+    height: calc(100% + var(--size-xl) * 2);
+    padding: 0 max(var(--container-pad), calc((100vw - var(--container-max)) / 2 + var(--container-pad))) 0 0;
+  }
+  .story-hero__media--cover::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 20%;
+    background: linear-gradient(to right, var(--color-bg), transparent);
+    pointer-events: none;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Product story hero",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "announcement", "label": "Announcement bar", "info": "Leave empty to hide." },
+    { "type": "text", "id": "rating_text", "label": "Rating line", "info": "Use your real review count, e.g. \"1,204 five star reviews\". Stars only show when this is filled in." },
+    { "type": "text", "id": "headline", "label": "Headline", "info": "Wrap a word in [brackets] to highlight it.", "default": "Wake Up [Silently.] Without Waking Anyone Else." },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Body",
+      "default": "<p>Phone alarms are built to be loud. They wake your partner, your kids, your roommate, and they still get snoozed.</p><p>Nurve vibrates on your wrist instead. The wrist has multiple nerves, so the vibration is hard to tune out, even for heavy sleepers. You wake up. Everyone else keeps sleeping.</p>"
+    },
+    { "type": "video", "id": "video", "label": "Video", "info": "Plays muted on loop. Overrides the image." },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Defaults to the Nurve band cutout in theme assets." },
+    {
+      "type": "select",
+      "id": "media_fit",
+      "label": "Media display",
+      "options": [
+        { "value": "contain", "label": "Whole product (for cutouts)" },
+        { "value": "cover", "label": "Fill edge to edge (for photos and video)" }
+      ],
+      "default": "contain"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "bullet",
+      "name": "Bullet",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "No Sound, Just Vibration" }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "enabled_on": { "templates": ["product"] },
+  "presets": [
+    {
+      "name": "Product story hero",
+      "blocks": [
+        { "type": "bullet", "settings": { "text": "No Sound, Just Vibration" } },
+        { "type": "bullet", "settings": { "text": "Strong Enough For Heavy Sleepers" } },
+        { "type": "bullet", "settings": { "text": "Set With One Button" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

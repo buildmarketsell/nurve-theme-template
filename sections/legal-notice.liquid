@@ -1,0 +1,139 @@
+{%- comment -%}
+  Legal notice page (Spanish "Aviso legal", LSSI-CE art. 10). All copy lives in the template JSON:
+  "detail" blocks are the seller's identifying data, "clause" blocks are the numbered sections.
+  A detail with an empty value is not rendered.
+{%- endcomment -%}
+<section class="legal-notice section-spacing">
+  <div class="container legal-notice__inner">
+    <h1 class="section-heading">{{ page.title | default: section.settings.heading }}</h1>
+
+    {%- if section.settings.updated != blank -%}
+      <p class="legal-notice__updated">{{ section.settings.updated }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.intro != blank -%}
+      <div class="legal-notice__text">{{ section.settings.intro }}</div>
+    {%- endif -%}
+
+    <dl class="legal-notice__details">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'detail' and block.settings.value != blank -%}
+          <div class="legal-notice__detail" {{ block.shopify_attributes }}>
+            <dt>{{ block.settings.label }}</dt>
+            <dd>{{ block.settings.value }}</dd>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </dl>
+
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'clause' -%}
+        <div class="legal-notice__clause" {{ block.shopify_attributes }}>
+          <h2 class="legal-notice__clause-title">{{ block.settings.title }}</h2>
+          <div class="legal-notice__text">{{ block.settings.text }}</div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.legal-notice__inner {
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-lg);
+}
+.legal-notice__updated {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+.legal-notice__text {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--color-text);
+}
+.legal-notice__text p + p,
+.legal-notice__text p + ul,
+.legal-notice__text ul + p { margin-top: var(--size-md); }
+.legal-notice__text ul { list-style: disc; padding-left: var(--size-lg); }
+.legal-notice__text li + li { margin-top: var(--size-sm); }
+.legal-notice__text a { text-decoration: underline; }
+
+.legal-notice__details {
+  border-top: 1px solid var(--color-border);
+}
+.legal-notice__details:empty { display: none; }
+.legal-notice__detail {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--size-xs);
+  padding: var(--size-md) 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.legal-notice__detail dt { font-weight: 600; color: var(--color-text-muted); }
+@media (min-width: 640px) {
+  .legal-notice__detail { grid-template-columns: 220px 1fr; gap: var(--size-lg); }
+}
+
+.legal-notice__clause {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-md);
+  padding-top: var(--size-md);
+}
+.legal-notice__clause-title {
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1.2;
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Legal notice",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Used only when the section is not on a page.",
+      "default": "Aviso legal"
+    },
+    {
+      "type": "text",
+      "id": "updated",
+      "label": "Last updated line"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Intro text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "detail",
+      "name": "Company detail",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "text", "id": "value", "label": "Value", "info": "Leave empty to hide this row." }
+      ]
+    },
+    {
+      "type": "clause",
+      "name": "Clause",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "richtext", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Legal notice"
+    }
+  ]
+}
+{% endschema %}

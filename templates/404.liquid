@@ -1,0 +1,16 @@
+<section class="error-page section-spacing">
+  <div class="container error-page__inner">
+    <p class="error-page__code">404</p>
+    <h1 class="error-page__heading">{{ 'not_found.heading' | t }}</h1>
+    <p class="error-page__text">{{ 'not_found.text' | t }}</p>
+    <a href="{{ routes.root_url }}" class="btn btn--primary">{{ 'not_found.back_home' | t }}</a>
+  </div>
+</section>
+
+<style>
+.error-page { text-align: center; min-height: 60vh; display: flex; align-items: center; }
+.error-page__inner { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.error-page__code { font-size: 96px; font-weight: 800; letter-spacing: -0.04em; color: var(--color-border); line-height: 1; }
+.error-page__heading { font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -0.02em; }
+.error-page__text { font-size: 16px; color: var(--color-text-muted); max-width: 400px; }
+</style>

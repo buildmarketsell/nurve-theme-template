@@ -1,0 +1,27 @@
+{% doc %}
+  Full-width announcement strip shown at the top of product heroes.
+
+  @param {string} text - Announcement copy. Nothing renders when blank.
+
+  @example
+  {% render 'announcement-bar', text: section.settings.announcement %}
+{% enddoc %}
+
+{%- if text != blank -%}
+  <p class="announcement-bar">{{ text | escape }}</p>
+{%- endif -%}
+
+{% stylesheet %}
+.announcement-bar {
+  /* Sits above hero background overlays such as the grid paper, so the strip stays solid. */
+  position: relative;
+  z-index: 1;
+  background: var(--color-marker);
+  color: var(--color-accent);
+  text-align: center;
+  font-weight: 600;
+  font-size: 15px;
+  padding: var(--size-sm) var(--container-pad);
+  border-bottom: 1px solid var(--color-accent);
+}
+{% endstylesheet %}

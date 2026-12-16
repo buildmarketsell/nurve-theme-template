@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "withdrawal_form": {
+      "type": "withdrawal-form",
+      "settings": {
+        "heading": "Desistir del contrato",
+        "text": "<p>Si has comprado en Nurve y quieres devolver tu pedido, puedes comunicarlo aquí. Tienes 30 días naturales desde que lo recibes, no necesitas dar ningún motivo y el envío de vuelta lo pagamos nosotros.</p><p>Al confirmar, recibiremos tu declaración de desistimiento. Te enviaremos por correo electrónico un acuse de recibo con su contenido y la fecha y hora de envío, junto con las instrucciones y la etiqueta para la devolución.</p><p>Los detalles están en la <a href=\"/policies/refund-policy\">Política de devoluciones</a>.</p>",
+        "subject": "Desistimiento del contrato",
+        "label_name": "Nombre y apellidos",
+        "label_email": "Correo electrónico para la confirmación",
+        "label_order": "Número de pedido",
+        "label_date": "Fecha en que recibiste el pedido (opcional)",
+        "label_items": "Productos que devuelves (opcional, si no es el pedido completo)",
+        "statement": "Por la presente comunico que desisto del contrato de venta de los productos indicados.",
+        "button": "Confirmar desistimiento",
+        "success_message": "Hemos recibido tu desistimiento. Te enviaremos el acuse de recibo y las instrucciones de devolución por correo electrónico."
+      }
+    }
+  },
+  "order": [
+    "withdrawal_form"
+  ]
+}

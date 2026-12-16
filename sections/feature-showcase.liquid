@@ -1,0 +1,272 @@
+<section class="feature-showcase section-spacing">
+  <div class="container">
+    {%- if section.settings.heading != blank -%}
+      <div class="feature-showcase__header">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="feature-showcase__eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        <h2 class="feature-showcase__heading">{{ section.settings.heading }}</h2>
+      </div>
+    {%- endif -%}
+
+    <div class="feature-showcase__grid">
+      {%- for block in section.blocks -%}
+        <div class="feature-showcase__card" {{ block.shopify_attributes }}>
+          {%- comment -%} Placeholder only shows in the theme editor so visitors never see an empty box. {%- endcomment -%}
+          {%- if block.settings.image != blank -%}
+            <div class="feature-showcase__image">
+              {{ block.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', alt: block.settings.title }}
+            </div>
+          {%- elsif request.design_mode -%}
+            <div class="feature-showcase__image">
+              <div class="feature-showcase__image-placeholder"></div>
+            </div>
+          {%- endif -%}
+
+          <h3 class="feature-showcase__title">{{ block.settings.title }}</h3>
+          {%- if block.settings.text != blank -%}
+            <p class="feature-showcase__text">{{ block.settings.text }}</p>
+          {%- endif -%}
+
+          <div class="feature-showcase__stats">
+            {%- if block.settings.stat_1_value != blank -%}
+              <div class="feature-showcase__stat">
+                <span class="feature-showcase__stat-value">{{ block.settings.stat_1_value }}</span>
+                <span class="feature-showcase__stat-label">{{ block.settings.stat_1_label }}</span>
+              </div>
+            {%- endif -%}
+            {%- if block.settings.stat_2_value != blank -%}
+              <div class="feature-showcase__stat">
+                <span class="feature-showcase__stat-value">{{ block.settings.stat_2_value }}</span>
+                <span class="feature-showcase__stat-label">{{ block.settings.stat_2_label }}</span>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.feature-showcase {
+  background: var(--color-text);
+  color: var(--color-text-inverse);
+}
+
+.feature-showcase__header {
+  text-align: center;
+  margin-bottom: var(--size-xl);
+}
+
+.feature-showcase__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: var(--size-sm);
+}
+
+.feature-showcase__heading {
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  font-weight: var(--heading-weight);
+  color: var(--color-text-inverse);
+}
+
+.feature-showcase__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--size-xl);
+}
+
+@media screen and (min-width: 750px) {
+  .feature-showcase__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.feature-showcase__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-sm);
+}
+
+.feature-showcase__image {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: var(--size-sm);
+}
+
+.feature-showcase__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.feature-showcase__image-placeholder {
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.feature-showcase__title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text-inverse);
+}
+
+.feature-showcase__text {
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.feature-showcase__stats {
+  display: flex;
+  gap: var(--size-xl);
+  margin-top: var(--size-sm);
+}
+
+.feature-showcase__stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-xs);
+}
+
+.feature-showcase__stat-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text-inverse);
+}
+
+.feature-showcase__stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Feature showcase",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Change your morning."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Set, Wear, Wake Up"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "showcase_item",
+      "name": "Showcase item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Increasing Vibration"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Starts gentle, gets stronger. By cycling through three distinct levels of intensity, your brain can't tune it out like sound."
+        },
+        {
+          "type": "header",
+          "content": "Stat 1"
+        },
+        {
+          "type": "text",
+          "id": "stat_1_value",
+          "label": "Value",
+          "default": "3"
+        },
+        {
+          "type": "text",
+          "id": "stat_1_label",
+          "label": "Label",
+          "default": "Intensity levels"
+        },
+        {
+          "type": "header",
+          "content": "Stat 2"
+        },
+        {
+          "type": "text",
+          "id": "stat_2_value",
+          "label": "Value",
+          "default": "99%"
+        },
+        {
+          "type": "text",
+          "id": "stat_2_label",
+          "label": "Label",
+          "default": "Wake rate"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Feature showcase",
+      "blocks": [
+        {
+          "type": "showcase_item",
+          "settings": {
+            "title": "Increasing Vibration",
+            "text": "Starts gentle, gets stronger. By cycling through three distinct levels of intensity, your brain can't tune it out like sound.",
+            "stat_1_value": "3",
+            "stat_1_label": "Intensity levels",
+            "stat_2_value": "99%",
+            "stat_2_label": "Wake rate"
+          }
+        },
+        {
+          "type": "showcase_item",
+          "settings": {
+            "title": "Silent Wake-Up",
+            "text": "Wake up without disturbing your partner. No loud alarms, just a vibration on your wrist that only you feel.",
+            "stat_1_value": "0 dB",
+            "stat_1_label": "Noise level",
+            "stat_2_value": "100%",
+            "stat_2_label": "Silent"
+          }
+        },
+        {
+          "type": "showcase_item",
+          "settings": {
+            "title": "14+ Day Battery",
+            "text": "Set it and forget it. Up to 14 days on a single charge of 1 hour. Fast USB charging when you need it.",
+            "stat_1_value": "20",
+            "stat_1_label": "Days (pro)",
+            "stat_2_value": "USB",
+            "stat_2_label": "Fast charge"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

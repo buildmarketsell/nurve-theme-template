@@ -1,0 +1,18 @@
+{%- comment -%}
+  Outputs a package's discounted total in cents (capture it, then `| plus: 0`).
+  Matches Shopify checkout: the percentage comes off each unit, rounded down to the cent,
+  e.g. 25% of 39,95 € is 9,98 €, so three units cost 89,91 €, not 89,89 €.
+  discount_amount is a fixed amount off each unit ("Amount off products", fixed, per item);
+  free_units are units given free by a "Buy X get Y" discount.
+  Params: unit_price (cents), quantity, discount_percent, discount_amount (cents), free_units
+{%- endcomment -%}
+{%- liquid
+  assign unit_discount = unit_price | times: discount_percent | divided_by: 100
+  assign unit_discount = unit_discount | plus: discount_amount
+  assign paid_units = quantity | minus: free_units
+  assign total = unit_price | minus: unit_discount | times: paid_units
+  if total < 0
+    assign total = 0
+  endif
+  echo total
+-%}

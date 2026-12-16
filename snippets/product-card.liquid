@@ -1,0 +1,201 @@
+{% doc %}
+Renders a product card for grids and carousels.
+@param {product} product - The product to render
+@param {string} [image_ratio] - Aspect ratio class: 'square' or 'portrait' (default: square)
+@param {boolean} [show_vendor] - Show vendor name (default: false)
+@example
+{% render 'product-card', product: product %}
+{% enddoc %}
+
+{%- liquid
+  assign ratio = image_ratio | default: 'square'
+  assign show_vendor = show_vendor | default: false
+  assign card_product = product
+-%}
+
+<article class="product-card" aria-label="{{ card_product.title }}">
+  <a href="{{ card_product.url }}" class="product-card__media-link" tabindex="-1" aria-hidden="true">
+    <div class="product-card__media product-card__media--{{ ratio }}">
+      {%- if card_product.featured_image != blank -%}
+        {{- card_product.featured_image
+          | image_url: width: 600
+          | image_tag:
+            loading: 'lazy',
+            class: 'product-card__img',
+            alt: card_product.featured_image.alt | default: card_product.title,
+            widths: '300,400,500,600'
+        -}}
+        {%- if card_product.images[1] != blank -%}
+          {{- card_product.images[1]
+            | image_url: width: 600
+            | image_tag:
+              loading: 'lazy',
+              class: 'product-card__img product-card__img--hover',
+              alt: '',
+              widths: '300,400,500,600'
+          -}}
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'product-card__placeholder' }}
+      {%- endif -%}
+
+      {%- if card_product.compare_at_price > card_product.price -%}
+        {%- assign discount = card_product.compare_at_price | minus: card_product.price | times: 100 | divided_by: card_product.compare_at_price -%}
+        <span class="product-card__badge" aria-label="{{ 'products.product.percent_off' | t: percent: discount }}">-{{ discount }}%</span>
+      {%- endif -%}
+    </div>
+  </a>
+
+  <div class="product-card__info">
+    {%- if show_vendor and card_product.vendor != blank -%}
+      <p class="product-card__vendor">{{ card_product.vendor }}</p>
+    {%- endif -%}
+
+    <h3 class="product-card__title">
+      <a href="{{ card_product.url }}">{{ card_product.title }}</a>
+    </h3>
+
+    {%- if card_product.metafields.reviews.rating.value != blank -%}
+      <div class="product-card__rating" aria-label="{{ 'products.product.rating_label' | t: rating: card_product.metafields.reviews.rating.value }}">
+        {%- assign rating_val = card_product.metafields.reviews.rating.value | round -%}
+        {%- for i in (1..5) -%}
+          <svg class="product-card__star {%- if i <= rating_val %} is-filled{%- endif -%}" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        {%- endfor -%}
+        {%- if card_product.metafields.reviews.rating_count.value != blank -%}
+          <span class="product-card__review-count">({{ card_product.metafields.reviews.rating_count.value }})</span>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="product-card__price">
+      {%- if card_product.compare_at_price > card_product.price -%}
+        <s class="product-card__price-compare">{{ card_product.compare_at_price | money }}</s>
+      {%- endif -%}
+      <span class="product-card__price-current {%- if card_product.compare_at_price > card_product.price %} is-sale{%- endif -%}">
+        {{ card_product.price | money }}
+      </span>
+    </div>
+
+    <a href="{{ card_product.url }}" class="product-card__cta btn btn--primary">
+      {%- if card_product.available -%}
+        {{ 'products.product.view_product' | t }}
+      {%- else -%}
+        {{ 'products.product.sold_out' | t }}
+      {%- endif -%}
+    </a>
+  </div>
+</article>
+
+{% stylesheet %}
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+.product-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.product-card__media-link { display: block; }
+.product-card__media {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+.product-card__media--square { aspect-ratio: 1 / 1; }
+.product-card__media--portrait { aspect-ratio: 3 / 4; }
+
+.product-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease, opacity 0.3s ease;
+}
+.product-card__img--hover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.product-card:hover .product-card__img:not(.product-card__img--hover) { transform: scale(1.03); opacity: 0; }
+.product-card:hover .product-card__img--hover { opacity: 1; }
+
+.product-card__badge {
+  position: absolute;
+  top: 12px; left: 12px;
+  background: var(--color-text);
+  color: var(--color-text-inverse);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.product-card__placeholder { width: 100%; height: 100%; }
+
+.product-card__info {
+  padding: var(--size-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-sm);
+  flex: 1;
+}
+
+.product-card__vendor {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.product-card__title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.product-card__title a { color: var(--color-text); }
+.product-card__title a:hover { opacity: 0.7; }
+
+.product-card__rating {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.product-card__star { color: var(--color-border); }
+.product-card__star.is-filled { color: var(--color-star); }
+.product-card__review-count {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-left: 4px;
+}
+
+.product-card__price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--size-sm);
+}
+.product-card__price-compare {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+.product-card__price-current {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+.product-card__price-current.is-sale { color: var(--color-sale); }
+
+.product-card__cta {
+  margin-top: auto;
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+}
+{% endstylesheet %}

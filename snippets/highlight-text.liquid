@@ -1,0 +1,6 @@
+{%- comment -%}
+  Escapes text and turns [bracketed] words into <mark> highlights.
+  Params: text, mark_class
+{%- endcomment -%}
+{%- assign mark_open = '<mark class="' | append: mark_class | append: '">' -%}
+{{- text | escape | replace: '[', mark_open | replace: ']', '</mark>' -}}

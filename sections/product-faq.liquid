@@ -1,0 +1,173 @@
+<section class="product-faq section-spacing">
+  <div class="container product-faq__inner">
+    <div class="product-faq__header">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="product-faq__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+    </div>
+
+    <div class="product-faq__list" role="list">
+      {%- for block in section.blocks -%}
+        <details class="product-faq__item" {{ block.shopify_attributes }} role="listitem">
+          <summary class="product-faq__question">
+            <span>{{ block.settings.question }}</span>
+            <svg class="product-faq__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </summary>
+          <div class="product-faq__answer">
+            <p>{{ block.settings.answer }}</p>
+          </div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.product-faq__inner {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.product-faq__header {
+  margin-bottom: var(--size-xl);
+  text-align: center;
+}
+
+.product-faq__heading {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: var(--heading-weight);
+  color: var(--color-text);
+}
+
+.product-faq__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.product-faq__item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.product-faq__item:first-child {
+  border-top: 1px solid var(--color-border);
+}
+
+.product-faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-md);
+  padding: var(--size-lg) 0;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text);
+  list-style: none;
+  user-select: none;
+}
+
+.product-faq__question::-webkit-details-marker { display: none; }
+
+.product-faq__icon {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+  color: var(--color-text-muted);
+}
+
+.product-faq__item[open] .product-faq__icon {
+  transform: rotate(180deg);
+}
+
+.product-faq__answer {
+  padding-bottom: var(--size-lg);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product FAQ",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Frequently asked questions"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Will this actually wake me up?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer",
+          "default": "Yes. The vibration motor is strong enough to reliably wake most sleepers, including heavy sleepers. It vibrates directly against your wrist, which the body responds to even in deep sleep stages."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product FAQ",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Will this actually wake me up?",
+            "answer": "Yes. The vibration motor is strong enough to reliably wake most sleepers, including heavy sleepers. It vibrates directly against your wrist, which the body responds to even in deep sleep stages. Over 225,000 customers use Nurve as their primary alarm."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "How does it work?",
+            "answer": "You set your alarm time using the Nurve app or the on-device button. At the set time, the bracelet vibrates in a pattern that gradually intensifies until you dismiss it. There is no audible sound — only the vibration against your wrist wakes you."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Who is Nurve perfect for?",
+            "answer": "Anyone who shares a bedroom, sleeps at unusual hours, or wants a gentler wake-up experience. It is especially useful for couples with different schedules, parents of light-sleeping children, shift workers, and people who find loud alarms cause morning anxiety."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long does the battery last?",
+            "answer": "A full charge lasts up to 7 days with normal use (one alarm per day). It charges without a cable: plug the device straight into a USB port, such as a phone charger."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is the band comfortable to wear overnight?",
+            "answer": "Yes. The band is made from a soft, skin-safe silicone that is lightweight and flexible. It is designed to be worn all night without discomfort. The clasp sits flush so it does not press into your wrist while you sleep."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "We offer a 30-day money-back guarantee. If you are not satisfied for any reason within 30 days of receiving your order, contact us and we will arrange a full refund — no questions asked."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

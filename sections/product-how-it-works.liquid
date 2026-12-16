@@ -1,0 +1,199 @@
+{%- comment -%}
+  "How it works": big title, a photo or video inside a thick rounded colour frame with pill chips,
+  and a side column with a short statement and oversized italic step numbers.
+{%- endcomment -%}
+
+<section class="hiw" id="how-it-works">
+  <div class="container">
+    {%- if section.settings.title != blank -%}
+      <h2 class="hiw__title">{{ section.settings.title | escape }}</h2>
+    {%- endif -%}
+
+    <div class="hiw__grid">
+      <div class="hiw__frame">
+        <div class="hiw__media{% if section.settings.video == blank and section.settings.video_asset != blank %} hiw__media--square{% endif %}">
+          {%- if section.settings.video != blank -%}
+            {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, class: 'hiw__asset' }}
+          {%- elsif section.settings.video_asset != blank -%}
+            <video class="hiw__asset" data-lazy-src="{{ section.settings.video_asset | asset_url }}" loop muted playsinline preload="none"></video>
+          {%- elsif section.settings.image != blank -%}
+            {{ section.settings.image | image_url: width: 1600 | image_tag: class: 'hiw__asset', loading: 'lazy', sizes: '(min-width: 990px) 60vw, 100vw' }}
+          {%- else -%}
+            <img class="hiw__asset hiw__asset--cutout" src="{{ 'story-hero-product.png' | asset_url }}" alt="{{ product.title | escape }}" width="994" height="1278" loading="lazy">
+          {%- endif -%}
+        </div>
+
+        {%- assign chips = section.settings.chips | split: ',' -%}
+        {%- if chips.size > 0 -%}
+          <ul class="hiw__chips">
+            {%- for chip in chips -%}
+              <li class="hiw__chip">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                {{ chip | strip | escape }}
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+
+      <div class="hiw__side">
+        {%- if section.settings.statement != blank -%}
+          <p class="hiw__statement">{{ section.settings.statement | escape }}</p>
+        {%- endif -%}
+
+        <ol class="hiw__steps">
+          {%- for block in section.blocks -%}
+            <li class="hiw__step" {{ block.shopify_attributes }}>
+              <span class="hiw__num" aria-hidden="true">{{ forloop.index }}</span>
+              <span class="hiw__step-text">{{ block.settings.text | escape }}</span>
+            </li>
+          {%- endfor -%}
+        </ol>
+
+        {%- if section.settings.mechanism != blank -%}
+          <div class="hiw__mechanism">{{ section.settings.mechanism }}</div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    /* Download the video only when it comes near the screen, so it does not compete with the hero photo. */
+    var videos = document.querySelectorAll('#how-it-works video[data-lazy-src]');
+    function load(video) {
+      video.src = video.dataset.lazySrc;
+      video.removeAttribute('data-lazy-src');
+      var playing = video.play();
+      if (playing && playing.catch) playing.catch(function () {});
+    }
+    if (!('IntersectionObserver' in window)) { videos.forEach(load); return; }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        load(entry.target);
+      });
+    }, { rootMargin: '600px 0px' });
+    videos.forEach(function (video) { observer.observe(video); });
+  })();
+</script>
+
+
+{% stylesheet %}
+.hiw { padding: var(--size-3xl) 0; scroll-margin-top: var(--size-lg); }
+.hiw__title {
+  margin-bottom: var(--size-xl);
+  font-size: clamp(34px, 4.4vw, 64px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  max-width: 18em;
+  color: var(--color-text);
+}
+.hiw__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--size-xl); align-items: center; }
+
+/* Thick rounded colour frame around the media, with the chips sitting in its bottom border. */
+.hiw__frame {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-md);
+  padding: 20px 20px var(--size-md);
+  border-radius: 40px;
+  background: var(--color-marker);
+}
+.hiw__media { overflow: hidden; border-radius: 28px; background: var(--color-surface); aspect-ratio: 16 / 11; }
+.hiw__media--square { aspect-ratio: 1 / 1; }
+.hiw__asset { width: 100%; height: 100%; object-fit: cover; }
+.hiw__asset--cutout { object-fit: contain; padding: var(--size-xl); }
+.hiw__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.hiw__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-sm);
+  padding: 12px 20px;
+  border-radius: var(--radius-full);
+  background: #FFFFFF;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.hiw__chip svg { color: var(--color-sale); flex-shrink: 0; }
+
+.hiw__statement {
+  margin-bottom: var(--size-xl);
+  padding-left: 20px;
+  border-left: 3px solid var(--color-sale);
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 2.4vw, 34px);
+  font-weight: var(--heading-weight);
+  line-height: 1.05;
+  letter-spacing: var(--heading-tracking);
+  color: var(--color-text);
+}
+.hiw__steps { display: grid; gap: var(--size-lg); }
+.hiw__mechanism { margin: var(--size-xl) 0 0; max-width: 34ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; letter-spacing: -0.01em; color: var(--color-text-muted); }
+.hiw__mechanism p { margin: 0; }
+.hiw__mechanism strong { color: var(--color-text); font-weight: 700; }
+.hiw__step { display: flex; align-items: center; gap: 20px; color: var(--color-text-muted); }
+.hiw__num {
+  flex-shrink: 0;
+  min-width: 0.7em;
+  font-family: var(--font-heading);
+  font-size: clamp(64px, 6vw, 88px);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 0.8;
+  color: var(--color-text);
+}
+.hiw__step-text { font-size: clamp(22px, 2vw, 28px); line-height: 1.05; letter-spacing: -0.01em; }
+/* The middle step takes the accent colour, like the reference. */
+.hiw__step:nth-child(2) .hiw__num,
+.hiw__step:nth-child(2) .hiw__step-text { color: var(--color-sale); }
+
+@media (min-width: 990px) {
+  .hiw__grid { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: var(--size-2xl); }
+}
+@media (max-width: 749px) {
+  .hiw { padding: var(--size-2xl) 0; }
+  .hiw__frame { padding: 12px 12px var(--size-md); border-radius: 28px; }
+  .hiw__media { border-radius: 20px; }
+  .hiw__chip { padding: 10px 14px; font-size: 15px; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "How it works",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Set. Sleep. Wake." },
+    { "type": "video", "id": "video", "label": "Video", "info": "Plays muted on loop. Overrides the image." },
+    { "type": "text", "id": "video_asset", "label": "Video file in theme assets", "info": "File name in assets/, e.g. how-it-works.mp4. Used when no video is picked above." },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Lifestyle photo. Defaults to the Nurve band cutout." },
+    { "type": "text", "id": "chips", "label": "Chips", "default": "silent alarm, 14-day battery, 100% offline", "info": "Comma-separated." },
+    { "type": "text", "id": "statement", "label": "Statement", "default": "nurve wakes you with a vibration only you can feel." },
+    { "type": "richtext", "id": "mechanism", "label": "Text under the steps" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "set your alarm" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "How it works",
+      "blocks": [
+        { "type": "step", "settings": { "text": "set your alarm" } },
+        { "type": "step", "settings": { "text": "wear it to bed" } },
+        { "type": "step", "settings": { "text": "wake up to vibration" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,19 @@
+{% schema %}
+{
+  "name": "Popular add-ons",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Popular add-ons" }
+  ],
+  "blocks": [
+    {
+      "type": "addon",
+      "name": "Add-on product",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "label", "label": "Custom label" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Popular add-ons" }]
+}
+{% endschema %}

@@ -1,0 +1,89 @@
+{
+  "general": {
+    "meta_tagline": "Sleep. Perform. Repeat.",
+    "pagination": "Pagination",
+    "verified": "Verified",
+    "customer_testimonials": "Customer testimonials",
+    "email_address": "Email address"
+  },
+  "header": {
+    "promo_label": "Promotional message",
+    "main_navigation": "Main navigation",
+    "mobile_navigation": "Mobile navigation",
+    "search": "Search",
+    "account": "Account",
+    "cart_with_count": "Cart ({{ count }} items)",
+    "open_menu": "Open menu",
+    "close_menu": "Close menu",
+    "view_cart": "View cart ({{ count }})"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "adding": "Adding...",
+      "sold_out": "Sold out",
+      "view_product": "View Product",
+      "save_percent": "Save {{ percent }}%",
+      "save_amount": "Save {{ amount }}",
+      "percent_off": "{{ percent }}% Off",
+      "out_of_stock": "Out of stock",
+      "all_addons": "All add ons",
+      "select_quantity": "Select Quantity",
+      "quantity": "Quantity",
+      "package": "Package",
+      "sold_percent": "{{ percent }}% sold",
+      "reviews_count": "({{ count }} reviews)",
+      "previous_image": "Previous image",
+      "next_image": "Next image",
+      "product_images": "Product images",
+      "view_image": "View image {{ index }}",
+      "product_details": "Product details",
+      "free_badge": "FREE",
+      "free_gifts_title": "Free gifts with your order today:",
+      "payment_methods": "Accepted payment methods: Visa, Mastercard, American Express, PayPal, Apple Pay, Shop Pay",
+      "gift_value": "({{ value }} value)",
+      "rating_label": "{{ rating }} out of 5 stars",
+      "sample_title": "Sample product {{ index }}"
+    }
+  },
+  "collections": {
+    "sort_by": "Sort:",
+    "empty": "No products found in this collection.",
+    "browse_all": "Browse all products",
+    "products_count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    }
+  },
+  "cart": {
+    "product": "Product",
+    "quantity": "Quantity",
+    "total": "Total",
+    "remove": "Remove",
+    "decrease_quantity": "Decrease quantity",
+    "increase_quantity": "Increase quantity",
+    "subtotal": "Subtotal",
+    "checkout": "Check out",
+    "update": "Update cart",
+    "free": "Free",
+    "drawer": {
+      "title": "Cart",
+      "close": "Close cart",
+      "empty": "Your cart is empty.",
+      "keep_shopping": "Keep shopping",
+      "gift_included": "Included",
+      "error": "We couldn't update your cart. Please try again."
+    }
+  },
+  "contact": {
+    "name": "Full name",
+    "subject": "Subject",
+    "message": "Message",
+    "send": "Send message"
+  },
+  "not_found": {
+    "heading": "Page not found",
+    "text": "The page you're looking for doesn't exist or has been moved.",
+    "back_home": "Back to home"
+  }
+}

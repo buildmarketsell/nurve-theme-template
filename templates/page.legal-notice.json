@@ -1,0 +1,148 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "legal_notice": {
+      "type": "legal-notice",
+      "blocks": {
+        "detail_holder": {
+          "type": "detail",
+          "settings": {
+            "label": "Titular",
+            "value": "[TU NOMBRE O EMPRESA]"
+          }
+        },
+        "detail_tax_id": {
+          "type": "detail",
+          "settings": {
+            "label": "NIF / CIF",
+            "value": "[TU NIF]"
+          }
+        },
+        "detail_address": {
+          "type": "detail",
+          "settings": {
+            "label": "Domicilio",
+            "value": "[TU DIRECCIÓN COMPLETA]"
+          }
+        },
+        "detail_email": {
+          "type": "detail",
+          "settings": {
+            "label": "Correo electrónico",
+            "value": "hola@tudominio.com"
+          }
+        },
+        "detail_phone": {
+          "type": "detail",
+          "settings": {
+            "label": "Teléfono",
+            "value": "[TU TELÉFONO]"
+          }
+        },
+        "detail_registry": {
+          "type": "detail",
+          "settings": {
+            "label": "Datos registrales",
+            "value": ""
+          }
+        },
+        "clause_purpose": {
+          "type": "clause",
+          "settings": {
+            "title": "1. Objeto",
+            "text": "<p>Este sitio web ofrece información sobre los productos Nurve y permite comprarlos en línea. El presente aviso legal regula el acceso y el uso del sitio.</p><p>El acceso al sitio es gratuito y atribuye la condición de usuario. Al navegar por él, el usuario acepta este aviso legal en la versión publicada en el momento del acceso. La compra de productos se rige, además, por las <a href=\"/policies/terms-of-service\">Condiciones de venta</a>.</p>"
+          }
+        },
+        "clause_use": {
+          "type": "clause",
+          "settings": {
+            "title": "2. Condiciones de uso",
+            "text": "<p>El usuario se compromete a utilizar el sitio de conformidad con la ley, la buena fe y el presente aviso legal, y a facilitar datos veraces cuando rellene un formulario o realice un pedido.</p><p>Queda prohibido utilizar el sitio con fines ilícitos, dañar o sobrecargar sus sistemas, introducir programas maliciosos o intentar acceder a áreas restringidas o a datos de otros usuarios.</p>"
+          }
+        },
+        "clause_ip": {
+          "type": "clause",
+          "settings": {
+            "title": "3. Propiedad intelectual e industrial",
+            "text": "<p>Los textos, fotografías, vídeos, diseños, logotipos, marcas, nombres comerciales y el código del sitio pertenecen al titular o a terceros que han autorizado su uso, y están protegidos por la normativa de propiedad intelectual e industrial.</p><p>No se permite reproducir, distribuir, comunicar públicamente ni transformar estos contenidos con fines comerciales sin la autorización previa y por escrito del titular. El usuario puede visualizarlos y guardar una copia para su uso personal y privado.</p>"
+          }
+        },
+        "clause_liability": {
+          "type": "clause",
+          "settings": {
+            "title": "4. Responsabilidad",
+            "text": "<p>El titular trabaja para que la información del sitio sea correcta y esté actualizada, y corregirá los errores en cuanto los detecte. Si un precio o una característica se muestra con un error manifiesto, el titular informará al cliente antes de tramitar el pedido.</p><p>El titular no responde de las interrupciones del servicio, los fallos de la red o los daños causados por terceros mediante intromisiones ilegítimas que escapen a su control, ni del uso del sitio contrario a este aviso legal. Nada de lo dispuesto aquí limita los derechos que la ley reconoce a los consumidores.</p>"
+          }
+        },
+        "clause_links": {
+          "type": "clause",
+          "settings": {
+            "title": "5. Enlaces a sitios de terceros",
+            "text": "<p>El sitio puede incluir enlaces a páginas de terceros. El titular no controla esas páginas ni responde de sus contenidos o de sus políticas de privacidad. Si tiene conocimiento efectivo de que un enlace dirige a contenidos ilícitos, lo retirará con diligencia.</p>"
+          }
+        },
+        "clause_privacy": {
+          "type": "clause",
+          "settings": {
+            "title": "6. Protección de datos y cookies",
+            "text": "<p>Los datos personales que el usuario facilita se tratan conforme al Reglamento (UE) 2016/679 (RGPD) y a la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales. La <a href=\"/policies/privacy-policy\">Política de privacidad</a> explica qué datos se recogen, con qué finalidad y cómo ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad.</p><p>El uso de cookies se detalla en la <a href=\"/pages/politica-de-cookies\">Política de cookies</a>.</p>"
+          }
+        },
+        "clause_changes": {
+          "type": "clause",
+          "settings": {
+            "title": "7. Modificaciones",
+            "text": "<p>El titular puede actualizar este aviso legal para adaptarlo a cambios legales o del propio sitio. La versión vigente es la publicada en esta página.</p>"
+          }
+        },
+        "clause_law": {
+          "type": "clause",
+          "settings": {
+            "title": "8. Legislación aplicable y jurisdicción",
+            "text": "<p>Este aviso legal se rige por la legislación española.</p><p>Si el usuario es consumidor, cualquier controversia se someterá a los juzgados y tribunales de su domicilio. En los demás casos, las partes se someten a los juzgados y tribunales del domicilio del titular, salvo que la ley imponga otro fuero.</p>"
+          }
+        },
+        "clause_contact": {
+          "type": "clause",
+          "settings": {
+            "title": "9. Contacto",
+            "text": "<p>Para cualquier consulta sobre este aviso legal, el usuario puede escribir a <a href=\"mailto:hola@tudominio.com\">hola@tudominio.com</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "detail_holder",
+        "detail_tax_id",
+        "detail_address",
+        "detail_email",
+        "detail_phone",
+        "detail_registry",
+        "clause_purpose",
+        "clause_use",
+        "clause_ip",
+        "clause_liability",
+        "clause_links",
+        "clause_privacy",
+        "clause_changes",
+        "clause_law",
+        "clause_contact"
+      ],
+      "settings": {
+        "heading": "Aviso legal",
+        "updated": "",
+        "intro": "<p>En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de los datos identificativos del titular de este sitio web.</p>"
+      }
+    }
+  },
+  "order": [
+    "legal_notice"
+  ]
+}

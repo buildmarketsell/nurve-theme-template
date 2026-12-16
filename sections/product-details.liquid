@@ -1,0 +1,152 @@
+<section class="product-details">
+  <div class="container">
+    <div class="product-tabs">
+      <div class="product-tabs__nav" role="tablist" aria-label="{{ 'products.product.product_details' | t }}">
+        {%- for block in section.blocks -%}
+          <button
+            class="product-tabs__tab {%- if forloop.first %} is-active{%- endif -%}"
+            role="tab"
+            aria-selected="{{ forloop.first }}"
+            aria-controls="tab-panel-{{ block.id }}"
+            id="tab-{{ block.id }}"
+            data-tab="{{ block.id }}"
+            type="button"
+            {{ block.shopify_attributes }}
+          >{{ block.settings.tab_label }}</button>
+        {%- endfor -%}
+      </div>
+
+      <div class="product-tabs__panels">
+        {%- for block in section.blocks -%}
+          <div
+            class="product-tabs__panel {%- if forloop.first %} is-active{%- endif -%}"
+            role="tabpanel"
+            id="tab-panel-{{ block.id }}"
+            aria-labelledby="tab-{{ block.id }}"
+            tabindex="0"
+            {{ block.shopify_attributes }}
+          >
+            {%- case block.type -%}
+              {%- when 'description' -%}
+                <div class="product-tabs__content rte">{{ product.description }}</div>
+              {%- when 'custom' -%}
+                {%- if block.settings.content != blank -%}
+                  <div class="product-tabs__content rte">{{ block.settings.content }}</div>
+                {%- endif -%}
+            {%- endcase -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.product-details {
+  border-top: 1px solid var(--color-border);
+  padding: var(--size-2xl) 0 var(--size-3xl);
+}
+
+.product-tabs__nav {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--size-xl);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.product-tabs__nav::-webkit-scrollbar { display: none; }
+
+.product-tabs__tab {
+  padding: 14px var(--size-lg);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color var(--transition), border-color var(--transition);
+  margin-bottom: -1px;
+}
+.product-tabs__tab.is-active,
+.product-tabs__tab:hover { color: var(--color-text); }
+.product-tabs__tab.is-active { border-bottom-color: var(--color-text); }
+
+.product-tabs__panel { display: none; }
+.product-tabs__panel.is-active { display: block; }
+
+.product-tabs__content { max-width: 720px; }
+.rte { font-size: 15px; line-height: 1.8; color: var(--color-text-muted); }
+.rte h2, .rte h3, .rte h4 { color: var(--color-text); font-weight: 700; margin: var(--size-lg) 0 var(--size-sm); }
+.rte p + p { margin-top: var(--size-md); }
+.rte ul, .rte ol { padding-left: var(--size-lg); margin: var(--size-md) 0; }
+.rte ul { list-style: disc; }
+.rte ol { list-style: decimal; }
+.rte li { margin-bottom: var(--size-sm); }
+.rte strong { color: var(--color-text); font-weight: 600; }
+{% endstylesheet %}
+
+{% javascript %}
+(function() {
+  const tabs = document.querySelectorAll('.product-tabs__tab');
+  const panels = document.querySelectorAll('.product-tabs__panel');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => { t.classList.remove('is-active'); t.setAttribute('aria-selected', 'false'); });
+      panels.forEach(p => p.classList.remove('is-active'));
+      tab.classList.add('is-active');
+      tab.setAttribute('aria-selected', 'true');
+      const target = document.getElementById('tab-panel-' + tab.dataset.tab);
+      if (target) target.classList.add('is-active');
+    });
+  });
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Product details tabs",
+  "blocks": [
+    {
+      "type": "description",
+      "name": "Description",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_label",
+          "label": "Tab label",
+          "default": "Description"
+        }
+      ]
+    },
+    {
+      "type": "custom",
+      "name": "Custom tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_label",
+          "label": "Tab label",
+          "default": "Specifications"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product details tabs",
+      "blocks": [
+        { "type": "description", "settings": { "tab_label": "Description" } },
+        { "type": "custom", "settings": { "tab_label": "Specifications" } },
+        { "type": "custom", "settings": { "tab_label": "Shipping & Returns" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

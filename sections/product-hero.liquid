@@ -1,0 +1,1713 @@
+<section class="product-hero" id="buy" itemscope itemtype="https://schema.org/Product">
+  <div class="container">
+    <div class="product-hero__inner">
+
+      {%- assign featured_media = product.selected_or_first_available_variant.featured_media | default: product.featured_media -%}
+      {%- assign selected_variant = product.selected_or_first_available_variant -%}
+
+      <div class="product-hero__gallery{%- if product.media.size > 1 %} product-hero__gallery--has-thumbs{%- endif -%}">
+
+        <div class="product-hero__main-media">
+          {%- if featured_media != blank -%}
+            {{- featured_media
+              | image_url: width: 900
+              | image_tag:
+                id: 'product-featured-image',
+                loading: 'eager',
+                fetchpriority: 'high',
+                class: 'product-hero__main-img',
+                alt: featured_media.alt | default: product.title,
+                widths: '400,600,800,900'
+            -}}
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag: 'product-hero__placeholder' }}
+          {%- endif -%}
+        </div>
+        {%- if product.media.size > 1 -%}
+          {%- liquid
+            # Up to 6 thumbnails are visible at once; the rest scroll into view.
+            assign thumb_count = product.media.size
+            if thumb_count > 6
+              assign thumb_count = 6
+            endif
+          -%}
+          <div class="product-hero__strip">
+            <button class="product-hero__arrow product-hero__arrow--prev" aria-label="{{ 'products.product.previous_image' | t }}" type="button">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>
+            </button>
+            <div class="product-hero__thumbs-col" role="list" aria-label="{{ 'products.product.product_images' | t }}" style="--thumb-count: {{ thumb_count }}">
+            {%- for media in product.media -%}
+              <button
+                class="product-hero__thumb{%- if media == featured_media %} is-active{%- endif -%}"
+                data-media-id="{{ media.id }}"
+                data-src="{{ media | image_url: width: 900 }}"
+                aria-label="{{ 'products.product.view_image' | t: index: forloop.index }}"
+                type="button"
+                role="listitem"
+              >
+                {{- media | image_url: width: 120 | image_tag: loading: 'lazy', alt: '', class: 'product-hero__thumb-img' -}}
+              </button>
+            {%- endfor -%}
+            </div>
+            <button class="product-hero__arrow product-hero__arrow--next" aria-label="{{ 'products.product.next_image' | t }}" type="button">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="product-hero__details">
+        {%- assign package_blocks = section.blocks | where: 'type', 'package' -%}
+        {%- assign has_packages = false -%}
+        {%- if package_blocks.size > 0 -%}{%- assign has_packages = true -%}{%- endif -%}
+
+        {%- comment -%} Starting price for the headline price and the buy button: the default package, or one unit. {%- endcomment -%}
+        {%- liquid
+          assign start_qty = 1
+          assign start_price = selected_variant.price
+          assign start_compare = selected_variant.compare_at_price | default: 0
+          assign start_save_pct = 0
+          if start_compare > start_price
+            assign start_save_pct = start_compare | minus: start_price | times: 100 | divided_by: start_compare
+          endif
+          if has_packages
+            assign start_pkg = package_blocks.first
+            for pkg in package_blocks
+              if pkg.settings.selected
+                assign start_pkg = pkg
+                break
+              endif
+            endfor
+            assign start_qty = start_pkg.settings.quantity
+            assign start_compare = selected_variant.price | times: start_qty
+            capture start_price
+              render 'package-price', unit_price: selected_variant.price, quantity: start_qty, discount_percent: start_pkg.settings.discount_percent, discount_amount: start_pkg.settings.discount_amount, free_units: start_pkg.settings.free_units
+            endcapture
+            assign start_price = start_price | plus: 0
+            assign start_save_pct = 0
+            if start_compare > start_price
+              assign start_save_pct = start_compare | minus: start_price | times: 100.0 | divided_by: start_compare | round
+            elsif selected_variant.compare_at_price > selected_variant.price
+              # Same rule as snippets/product-packages.liquid: a pack with no discount shows the compare-at price.
+              assign start_compare = selected_variant.compare_at_price | times: start_qty
+              assign start_save_pct = start_compare | minus: start_price | times: 100 | divided_by: start_compare
+            endif
+            if start_pkg.settings.save_percent_label > 0
+              assign start_save_pct = start_pkg.settings.save_percent_label
+            endif
+          endif
+        -%}
+
+        {%- if section.settings.badges != blank or section.settings.badges_mobile != blank -%}
+          <div class="product-hero__badges{% if section.settings.badges == blank %} product-hero__badges--mobile-only{% endif %}">
+            {%- assign badge_list = section.settings.badges | split: ',' -%}
+            {%- for badge in badge_list -%}
+              <span class="product-hero__badge{% if section.settings.badges_mobile != blank %} product-hero__badge--desktop{% endif %}">{{ badge | strip | escape }}</span>
+            {%- endfor -%}
+            {%- if section.settings.badges_mobile != blank -%}
+              {%- assign badge_list_mobile = section.settings.badges_mobile | split: ',' -%}
+              {%- for badge in badge_list_mobile -%}
+                <span class="product-hero__badge product-hero__badge--mobile">{{ badge | strip | escape }}</span>
+              {%- endfor -%}
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.rating_text != blank -%}
+          <div class="product-hero__rating">
+            <div class="product-hero__stars product-hero__stars--filled" aria-hidden="true">
+              {%- for i in (1..5) -%}
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              {%- endfor -%}
+            </div>
+            <span>{{ section.settings.rating_text }}</span>
+          </div>
+        {%- elsif product.metafields.reviews.rating.value != blank -%}
+          <div class="product-hero__rating">
+            {%- assign rating_val = product.metafields.reviews.rating.value | round -%}
+            <div class="product-hero__stars" aria-hidden="true">
+              {%- for i in (1..5) -%}
+                <svg class="{%- if i <= rating_val %}is-filled{%- endif -%}" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              {%- endfor -%}
+            </div>
+            <span>{{ product.metafields.reviews.rating.value }} {{ 'products.product.reviews_count' | t: count: product.metafields.reviews.rating_count.value }}</span>
+          </div>
+        {%- endif -%}
+
+        <h1 class="product-hero__title" itemprop="name">
+          {%- if section.settings.headline != blank -%}
+            {%- liquid
+              assign title_mark_class = 'product-hero__title-mark'
+              if section.settings.headline_marker
+                assign title_mark_class = 'text-marker'
+              endif
+            -%}
+            {%- render 'highlight-text', text: section.settings.headline, mark_class: title_mark_class -%}
+          {%- else -%}
+            {{ product.title }}
+          {%- endif -%}
+          {%- if section.settings.headline_note != blank -%}
+            <span class="product-hero__title-note">{{ section.settings.headline_note | escape }}</span>
+          {%- endif -%}
+          {%- if section.settings.headline_pills != blank -%}
+            {%- assign headline_pills = section.settings.headline_pills | split: ',' -%}
+            <span class="product-hero__pills">
+              {%- for pill in headline_pills -%}
+                {%- assign pill_text = pill | strip -%}
+                <span class="product-hero__pill">{%- render 'keyword-text', text: pill_text -%}</span>
+              {%- endfor -%}
+            </span>
+          {%- endif -%}
+        </h1>
+
+        {%- if section.settings.subheadline != blank -%}
+          <p class="product-hero__sub">{%- render 'keyword-text', text: section.settings.subheadline -%}</p>
+        {%- endif -%}
+
+        <div class="product-hero__price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+          <meta itemprop="priceCurrency" content="{{ cart.currency.iso_code }}">
+          <meta itemprop="price" content="{{ selected_variant.price | divided_by: 100.0 }}">
+          <span class="product-hero__price-current" data-hero-price-target>{{ start_price | money }}</span>
+          <s class="product-hero__price-compare" data-hero-compare-target{% if start_compare <= start_price %} hidden{% endif %}>{{ start_compare | money }}</s>
+          <span class="product-hero__price-badge" data-hero-save-target data-save-template="{{ 'products.product.save_percent' | t: percent: '[percent]' | escape }}"{% if start_save_pct <= 0 %} hidden{% endif %}>{{ 'products.product.save_percent' | t: percent: start_save_pct }}</span>
+        </div>
+
+        {%- if section.settings.shortquote != blank -%}
+          <blockquote class="product-hero__quote">
+            {%- if section.settings.shortquote_stars or section.settings.shortquote_badge != blank -%}
+              <div class="product-hero__quote-meta">
+                {%- if section.settings.shortquote_stars -%}
+                  <div class="product-hero__stars product-hero__stars--filled" aria-hidden="true">
+                    {%- for i in (1..5) -%}
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+                {%- if section.settings.shortquote_badge != blank -%}
+                  <span class="product-hero__quote-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.39 1.39 2.77-.39 1.39 2.39L21 7l-.39 2.77L22 12l-1.39 2.39.39 2.77-2.39 1.39L17.39 21 15 19.61 12 22l-3-2.39L6.61 21l-1.39-2.39-2.39-1.39.39-2.77L2 12l1.39-2.39L3 7l2.39-2.39 2.77.39L9.61 3.39 12 2z"/><path d="M9 12.5l2 2 4-4.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    {{ section.settings.shortquote_badge }}
+                  </span>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+            {{ section.settings.shortquote }}
+          </blockquote>
+        {%- endif -%}
+
+        {%- liquid
+          assign has_features = false
+          for i in (1..6)
+            assign fkey = 'feature_' | append: i
+            if section.settings[fkey] != blank
+              assign has_features = true
+            endif
+          endfor
+        -%}
+        {%- if has_features -%}
+          <ul class="product-hero__features">
+            {%- for i in (1..6) -%}
+              {%- assign fkey = 'feature_' | append: i -%}
+              {%- assign ficon_key = 'feature_' | append: i | append: '_icon' -%}
+              {%- if section.settings[fkey] != blank -%}
+                <li class="product-hero__feature-item">
+                  {%- assign icon_type = section.settings[ficon_key] | default: 'check' -%}
+                  {%- case icon_type -%}
+                    {%- when 'person' -%}
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    {%- when 'bed' -%}
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
+                    {%- when 'speaker' -%}
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                    {%- when 'return' -%}
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.32"/></svg>
+                    {%- when 'shield' -%}
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    {%- when 'truck' -%}
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                    {%- when 'bell_off' -%}
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.73 21a2 2 0 0 1-3.46 0"/><path d="M18.63 13A17.89 17.89 0 0 1 18 8"/><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"/><path d="M18 8a6 6 0 0 0-9.33-5"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                    {%- when 'star' -%}
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    {%- else -%}
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  {%- endcase -%}
+                  <span>{{ section.settings[fkey] }}</span>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- if has_packages -%}
+          {%- render 'product-packages', packages: package_blocks, variant: selected_variant, title: section.settings.packages_title, use_band_image: section.settings.packages_band_image -%}
+        {%- else -%}
+        <div class="product-hero__quantity">
+          <p class="product-hero__quantity-label">{{ 'products.product.select_quantity' | t }}</p>
+          <div class="product-hero__quantity-options" role="group" aria-label="{{ 'products.product.quantity' | t }}">
+            {%- for qty in (1..3) -%}
+              <button
+                type="button"
+                class="product-hero__quantity-btn{%- if qty == 1 %} is-selected{%- endif -%}"
+                data-quantity="{{ qty }}"
+                data-cta-price="{{ selected_variant.price | times: qty | money }}"
+                data-cta-price-cents="{{ selected_variant.price | times: qty }}"
+                data-cta-compare-cents="0"
+                data-cta-compare=""
+                {%- if qty == 1 -%}aria-pressed="true"{%- else -%}aria-pressed="false"{%- endif -%}
+              >{{ qty }}</button>
+            {%- endfor -%}
+          </div>
+        </div>
+        {%- endif -%}
+
+        {%- if section.settings.urgency_text != blank -%}
+          <p class="product-hero__urgency">
+            <span class="product-hero__urgency-dot" aria-hidden="true"></span>
+            {{ section.settings.urgency_text }}
+          </p>
+        {%- endif -%}
+
+
+        {%- liquid
+          assign addon_1 = section.settings.addon_product_1
+          assign addon_2 = section.settings.addon_product_2
+          assign addon_3 = section.settings.addon_product_3
+          assign has_addons = false
+          if addon_1 != blank or addon_2 != blank or addon_3 != blank
+            assign has_addons = true
+          endif
+        -%}
+        {%- if has_addons -%}
+          <div class="hero-addons">
+            <div class="hero-addons__header">
+              {%- if section.settings.addons_title != blank -%}
+                <p class="hero-addons__title">{{ section.settings.addons_title }}</p>
+              {%- endif -%}
+              {%- if section.settings.addons_all_url != blank -%}
+                <a href="{{ section.settings.addons_all_url }}" class="hero-addons__all-link">
+                  {{ 'products.product.all_addons' | t }}
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </a>
+              {%- endif -%}
+            </div>
+            <div class="hero-addons__list">
+              {%- for i in (1..3) -%}
+                {%- assign key = 'addon_product_' | append: i -%}
+                {%- assign label_key = 'addon_label_' | append: i -%}
+                {%- assign copy_key = 'addon_copy_' | append: i -%}
+                {%- assign addon = section.settings[key] -%}
+                {%- if addon != blank -%}
+                  {%- assign addon_variant = addon.selected_or_first_available_variant -%}
+                  {%- assign addon_discount = addon_variant.compare_at_price | minus: addon_variant.price | times: 100 | divided_by: addon_variant.compare_at_price -%}
+                  {%- assign addon_available = addon_variant.available -%}
+                  <div class="hero-addons__item{%- unless addon_available %} is-disabled{%- endunless -%}">
+                    {%- if addon.featured_image != blank -%}
+                      <div class="hero-addons__img-wrap">
+                        {{- addon.featured_image | image_url: width: 360 | image_tag: loading: 'lazy', alt: addon.title, class: 'hero-addons__img' -}}
+                      </div>
+                    {%- endif -%}
+                    <div class="hero-addons__body">
+                      <div class="hero-addons__head">
+                        <span class="hero-addons__name">
+                          {%- if section.settings[label_key] != blank -%}{{ section.settings[label_key] }}{%- else -%}{{ addon.title }}{%- endif -%}
+                        </span>
+                        <label class="hero-addons__switch" for="hero-addon-{{ i }}">
+                          <input class="hero-addon-input" type="checkbox" id="hero-addon-{{ i }}" data-variant-id="{{ addon_variant.id }}"{%- unless addon_available %} disabled{%- endunless -%}>
+                          <span class="hero-addons__track"></span>
+                        </label>
+                      </div>
+                      {%- if section.settings[copy_key] != blank -%}
+                        <p class="hero-addons__copy">{{ section.settings[copy_key] }}</p>
+                      {%- endif -%}
+                      <div class="hero-addons__pricing">
+                        {%- unless addon_available -%}
+                          <span class="hero-addons__badge hero-addons__badge--oos">{{ 'products.product.out_of_stock' | t }}</span>
+                        {%- else -%}
+                          <span class="hero-addons__price">{{ addon_variant.price | money }}</span>
+                          {%- if addon_variant.compare_at_price > addon_variant.price -%}
+                            <s class="hero-addons__compare">{{ addon_variant.compare_at_price | money }}</s>
+                            <span class="hero-addons__badge">{{ 'products.product.percent_off' | t: percent: addon_discount }}</span>
+                          {%- endif -%}
+                        {%- endunless -%}
+                      </div>
+                      {%- if addon_available -%}
+                        {%- render 'addon-options', addon: addon, selected_variant: addon_variant, index: i -%}
+                      {%- endif -%}
+                    </div>
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- assign gift_blocks = section.blocks | where: 'type', 'free_gift' -%}
+        {%- assign gifts_title = 'products.product.free_gifts_title' | t -%}
+        {%- render 'free-gifts', gifts: gift_blocks, title: gifts_title, gift_for: product.id -%}
+
+        {%- form 'product', product, id: 'product-form', novalidate: true -%}
+          <input type="hidden" name="id" id="variant-id" value="{{ selected_variant.id }}">
+          <input type="hidden" name="quantity" id="quantity-input" value="{{ start_qty }}">
+
+          {%- liquid
+            assign stock_left = selected_variant.inventory_quantity
+            assign show_low_stock = false
+            if selected_variant.inventory_management == 'shopify' and stock_left > 0 and stock_left <= section.settings.low_stock_threshold
+              assign show_low_stock = true
+            endif
+          -%}
+          {%- if show_low_stock and section.settings.low_stock_text != blank -%}
+            <p class="product-hero__stock-divider"><span>{{ section.settings.low_stock_text | escape }}</span></p>
+          {%- endif -%}
+
+          <div class="product-hero__atc-row">
+            <button
+              type="submit"
+              name="add"
+              class="product-hero__atc"
+              data-adding-label="{{ 'products.product.adding' | t | escape }}"
+              data-money-locale="{{ request.locale.iso_code }}"
+              data-money-currency="{{ cart.currency.iso_code }}"
+              data-base-price-cents="{{ start_price }}"
+              data-base-compare-cents="{% if start_compare > start_price %}{{ start_compare }}{% else %}0{% endif %}"
+              {%- unless selected_variant.available %} disabled{%- endunless -%}
+            >
+              <span class="product-hero__atc-label">
+                {%- if selected_variant.available -%}{%- assign default_cta = 'products.product.add_to_cart' | t -%}{{ section.settings.cta_text | default: default_cta | escape }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+              </span>
+              {%- if selected_variant.available -%}
+                <span class="product-hero__atc-price">
+                  <s class="product-hero__atc-compare" data-cta-compare-target{% if start_compare <= start_price %} hidden{% endif %}>{{ start_compare | money }}</s>
+                  <span data-cta-price-target>{{ start_price | money }}</span>
+                </span>
+              {%- endif -%}
+            </button>
+          </div>
+
+          <img
+            class="product-hero__payment-badges"
+            src="{{ 'trust-badge.png' | asset_url }}"
+            alt="{{ 'products.product.payment_methods' | t | escape }}"
+            width="1913"
+            height="203"
+            loading="lazy"
+          >
+        {%- endform -%}
+
+        {%- if section.settings.trust_title != blank -%}
+          <p class="product-hero__trust">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" class="product-hero__trust-icon"><path d="M12 2 4 5v7c0 6 8 10 8 10s8-4 8-10V5l-8-3z" fill="currentColor"/><polyline points="8.5 12 11 14.5 15.5 9.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>{{ section.settings.trust_title }}</span>
+          </p>
+        {%- endif -%}
+
+        {%- render 'offer-countdown', label: section.settings.countdown_label, end_at: section.settings.countdown_end -%}
+
+        {%- assign sales_rows = section.blocks | where: 'type', 'sales_row' -%}
+        {%- render 'sales-tracker', rows: sales_rows, alert: section.settings.tracker_alert, footnote: section.settings.tracker_footnote -%}
+
+        {%- if section.settings.sold_pct > 0 -%}
+          <div class="product-hero__sold">
+            <div class="product-hero__sold-text">
+              <span class="product-hero__sold-dot" aria-hidden="true"></span>
+              <span>{{ 'products.product.sold_percent' | t: percent: section.settings.sold_pct }} &middot; {{ section.settings.sold_label }}</span>
+            </div>
+            <div class="product-hero__sold-bar" role="progressbar" aria-valuenow="{{ section.settings.sold_pct }}" aria-valuemin="0" aria-valuemax="100">
+              <div class="product-hero__sold-fill" style="--sold-pct: {{ section.settings.sold_pct }}%"></div>
+            </div>
+          </div>
+        {%- endif -%}
+
+
+        {%- assign hero_faq_blocks = section.blocks | where: 'type', 'hero_faq_item' -%}
+        {%- if hero_faq_blocks.size > 0 -%}
+          <div class="product-hero__faq" role="list">
+            {%- for block in hero_faq_blocks -%}
+              <details class="product-hero__faq-item" {{ block.shopify_attributes }} role="listitem">
+                <summary class="product-hero__faq-question">
+                  <svg class="product-hero__faq-lead" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="8" y="5" width="8" height="14" rx="3"/><path d="M4.5 9v6M19.5 9v6M2 11v2M22 11v2"/></svg>
+                  <span class="product-hero__faq-text">{{ block.settings.question }}</span>
+                  <span class="product-hero__faq-icon" aria-hidden="true"></span>
+                </summary>
+                <div class="product-hero__faq-answer">
+                  <p>{{ block.settings.answer }}</p>
+                </div>
+              </details>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.product-hero { padding: var(--size-xl) 0 var(--size-2xl); }
+
+.product-hero__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--size-2xl);
+}
+@media (min-width: 768px) { .product-hero__inner { grid-template-columns: 1fr 1fr; align-items: start; } }
+/* Mobile: flatten the details column so the gallery comes first, then the badges, rating, headline, subheadline and price. */
+@media (max-width: 767px) {
+  .product-hero__inner { gap: 14px; }
+  .product-hero__arrow { width: 40px; height: 40px; }
+  .product-hero__inner > .product-hero__details { display: contents; }
+  .product-hero__details > * { order: 7; }
+  .product-hero__badges { order: 1; }
+  .product-hero__rating { order: 2; }
+  .product-hero__title { order: 3; }
+  .product-hero__quote { order: 4; }
+  .product-hero__sub { order: 4; }
+  .product-hero__price { order: 5; }
+  .product-hero__gallery { order: 0; }
+}
+@media (min-width: 1024px) { .product-hero__inner { grid-template-columns: 1.5fr 1fr; gap: var(--size-xl); } }
+
+.product-hero__gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--size-sm);
+}
+@media (min-width: 768px) {
+  .product-hero__gallery {
+    position: sticky;
+    top: calc(var(--header-height, 64px) + 16px);
+    align-self: start;
+  }
+}
+/* Thumbnail strip under the main image, with a glass arrow at each end. */
+.product-hero__strip {
+  display: flex;
+  align-items: center;
+  gap: var(--size-sm);
+}
+.product-hero__thumbs-col {
+  --thumb-gap: var(--size-sm);
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--thumb-count, 4) - 1) * var(--thumb-gap)) / var(--thumb-count, 4));
+  gap: var(--thumb-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.product-hero__thumbs-col::-webkit-scrollbar { display: none; }
+.product-hero__thumbs-col .product-hero__thumb { scroll-snap-align: start; }
+.product-hero__main-media {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-surface);
+  aspect-ratio: 1 / 1;
+  position: relative;
+}
+/* Frosted-glass round arrow buttons at both ends of the thumbnail strip. */
+.product-hero__arrow {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--color-accent);
+  background: linear-gradient(135deg, rgba(255,255,255,0.75), rgba(255,255,255,0.3)), rgba(0,0,0,0.04);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.8);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.9);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.product-hero__arrow--prev:hover { transform: translateX(-2px); }
+.product-hero__arrow--next:hover { transform: translateX(2px); }
+@media (min-width: 768px) {
+  .product-hero__arrow { width: 56px; height: 56px; }
+}
+.product-hero__main-img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.2s; }
+/* Phones: the main photo runs edge to edge as a full-width square, flush under the header. */
+@media (max-width: 767px) {
+  .product-hero { padding-top: 0; }
+  .product-hero__main-media { margin-inline: calc(-1 * var(--container-pad)); border-radius: 0; }
+}
+.product-hero__placeholder { width: 100%; height: 100%; }
+
+.product-hero__thumb {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  background: var(--color-surface);
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid var(--color-border);
+  flex-shrink: 0;
+  transition: border-color var(--transition);
+}
+.product-hero__thumb.is-active { border-color: var(--color-accent); }
+.product-hero__thumb:hover { border-color: var(--color-text-muted); }
+.product-hero__thumb-img { width: 100%; height: 100%; object-fit: cover; }
+
+.product-hero__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-lg);
+}
+
+.product-hero__badges { display: flex; flex-wrap: wrap; gap: var(--size-sm); margin-bottom: calc(var(--size-md) * -1); }
+/* Separate badge sets for mobile and desktop, when mobile badges are set. */
+@media (max-width: 767px) { .product-hero__badge--desktop { display: none; } }
+@media (min-width: 768px) { .product-hero__badge--mobile, .product-hero__badges--mobile-only { display: none; } }
+.product-hero__badge {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-soft);
+  color: #fff;
+}
+.product-hero__rating {
+  display: flex;
+  align-items: center;
+  gap: var(--size-sm);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.product-hero__stars svg { width: 18px; height: 18px; }
+.product-hero__stars { display: flex; gap: 2px; }
+.product-hero__stars svg { color: var(--color-border); }
+.product-hero__stars svg.is-filled { color: var(--color-star); }
+.product-hero__stars--filled svg { color: var(--color-star); }
+
+.product-hero__title {
+  font-size: clamp(28px, 3.4vw, 42px);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.1;
+  color: var(--color-accent);
+}
+.product-hero__title-mark { background: none; color: var(--color-accent-soft); }
+
+/* Headline pills: frosted glass phrases on their own line under the headline, as in the split hero. */
+/* Second part of the headline: same font, weight and colour, a step smaller. */
+.product-hero__title-note { display: block; margin-top: 0.15em; font: inherit; font-size: 0.6em; line-height: 1.12; color: inherit; }
+.product-hero__pills { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25em; margin-top: 0.35em; }
+.product-hero__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  padding: 0.16em 0.5em 0.2em;
+  border-radius: var(--radius-full);
+  font-size: 0.42em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: #4A4A52;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(207, 224, 242, 0.6) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -2px 6px rgba(185, 211, 238, 0.35),
+    0 6px 18px rgba(29, 29, 31, 0.08),
+    0 2px 6px rgba(29, 29, 31, 0.05);
+}
+.product-hero__pill .inline-icon { width: 0.72em; height: 0.72em; margin: 0; opacity: 0.7; stroke-width: 2.4; }
+/* Phones: a touch smaller so a long pill stays on one line. */
+@media (max-width: 767px) { .product-hero__pill { font-size: 0.5em; } }
+
+.product-hero__sub {
+  margin: 0;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--color-text-muted);
+}
+.product-hero__sub .inline-icon { color: var(--color-text); }
+
+.product-hero__quote {
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+  font-style: normal;
+}
+.product-hero__quote p { margin: 0; }
+.product-hero__quote-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--size-sm);
+  margin-bottom: var(--size-xs);
+}
+.product-hero__quote-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-xs);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-accent-soft);
+}
+.product-hero__quote strong { color: var(--color-text); font-weight: 700; font-style: normal; }
+
+.product-hero__price[hidden] { display: none; }
+.product-hero__price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.product-hero__price-current {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.product-hero__price-compare {
+  font-size: 16px;
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+.product-hero__price-badge {
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--color-sale);
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.product-hero__quantity { display: flex; flex-direction: column; gap: var(--size-sm); }
+.product-hero__quantity-label { margin: 0; font-size: 13px; font-weight: 700; color: var(--color-text); }
+.product-hero__quantity-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.product-hero__quantity-btn {
+  padding: 14px 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+  background: transparent;
+  border: none;
+  border-right: 1.5px solid var(--color-border);
+  transition: background var(--transition);
+}
+.product-hero__quantity-btn:last-child { border-right: none; }
+.product-hero__quantity-btn:hover { background: var(--color-surface); }
+.product-hero__quantity-btn.is-selected { background: var(--color-surface); }
+
+.product-hero__urgency {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-sale);
+}
+.product-hero__urgency-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--color-sale);
+  flex-shrink: 0;
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 rgba(var(--color-sale-rgb), 0.5); }
+  70% { box-shadow: 0 0 0 8px rgba(var(--color-sale-rgb), 0); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--color-sale-rgb), 0); }
+}
+
+/* Benefit grid: 1px gaps over the accent background draw the cell dividers. */
+.product-hero__features {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--color-accent);
+  border: 1.5px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.product-hero__feature-item {
+  display: flex;
+  align-items: center;
+  gap: var(--size-sm);
+  padding: var(--size-md);
+  background: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text);
+}
+.product-hero__feature-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.product-hero__feature-item svg { flex-shrink: 0; color: var(--color-accent-soft); }
+
+.product-hero__atc-row { display: flex; }
+.product-hero__atc {
+  flex: 1;
+  min-height: 76px;
+  padding: var(--size-md) var(--size-lg);
+  font-family: var(--font-body);
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  background: var(--color-buy);
+  border: 2px solid var(--color-buy-edge);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 6px 0 var(--color-buy-edge);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--size-sm) var(--size-md);
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+}
+.product-hero__atc-price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--size-sm);
+  padding: 6px var(--size-md);
+  border-radius: var(--radius-full);
+  background: rgba(0,0,0,0.16);
+  font-size: 0.8em;
+  white-space: nowrap;
+}
+.product-hero__atc-compare { font-size: 0.75em; opacity: 0.75; }
+.product-hero__atc:hover { background: var(--color-buy-hover); transform: translateY(-1px); box-shadow: 0 7px 0 var(--color-buy-edge); }
+.product-hero__atc:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--color-buy-edge); }
+.product-hero__atc:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+.product-hero__payment-badges {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  margin: var(--size-md) auto 0;
+}
+.hero-addons { display: flex; flex-direction: column; gap: 10px; }
+.hero-addons__header { display: flex; align-items: center; justify-content: space-between; }
+.hero-addons__title { margin: 0; font-size: 15px; font-weight: 700; }
+.hero-addons__all-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 99px;
+  padding: 4px 10px;
+  text-decoration: none;
+  transition: all var(--transition);
+}
+.hero-addons__all-link:hover { border-color: var(--color-text); color: var(--color-text); }
+.hero-addons__list { display: flex; flex-direction: column; gap: 10px; }
+.hero-addons__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.hero-addons__item:has(.hero-addon-input:checked) {
+  border-color: var(--color-accent);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.hero-addons__item.is-disabled { opacity: 0.5; }
+.hero-addons__item.is-disabled .hero-addons__switch { cursor: not-allowed; }
+.hero-addons__switch { flex-shrink: 0; cursor: pointer; }
+input.hero-addon-input { display: none; }
+.hero-addons__track {
+  display: block;
+  width: 46px; height: 26px;
+  background: #cbd5e1;
+  border-radius: 13px;
+  position: relative;
+  transition: background 0.2s;
+}
+.hero-addons__track::after {
+  content: '';
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 22px; height: 22px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  transition: transform 0.2s;
+}
+.hero-addon-input:checked ~ .hero-addons__track { background: var(--color-accent); }
+.hero-addon-input:checked ~ .hero-addons__track::after { transform: translateX(20px); }
+.hero-addons__img-wrap { width: 104px; aspect-ratio: 1; border-radius: 10px; overflow: hidden; flex-shrink: 0; background: var(--color-surface); }
+@media (min-width: 768px) { .hero-addons__img-wrap { width: 128px; } }
+.hero-addons__img { width: 100%; height: 100%; object-fit: cover; }
+.hero-addons__body { flex: 1; display: flex; flex-direction: column; gap: var(--size-sm); min-width: 0; }
+.hero-addons__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.hero-addons__name { font-size: 16px; font-weight: 700; line-height: 1.3; }
+.hero-addons__copy { font-size: 15px; color: var(--color-text-muted); line-height: 1.5; }
+.hero-addons__pricing { display: flex; flex-wrap: wrap; align-items: center; gap: var(--size-sm); }
+.hero-addons__price { font-size: 15px; font-weight: 700; }
+.hero-addons__compare { font-size: 13px; color: var(--color-text-muted); text-decoration: line-through; }
+.hero-addons__badge { font-size: 10px; font-weight: 700; background: var(--color-highlight); color: var(--color-accent); padding: 2px 6px; border-radius: 5px; white-space: nowrap; }
+.hero-addons__badge--oos { background: var(--color-text-muted); }
+/* Variant and quantity controls: a full-width row under the add-on, shown once it is switched on. */
+.addon-options { display: flex; flex-direction: column; gap: var(--size-sm); }
+.addon-options[hidden] { display: none; }
+.addon-options__row { display: flex; align-items: center; justify-content: space-between; gap: var(--size-md); }
+.addon-options__row.is-unavailable { opacity: 0.4; }
+.addon-options__label { min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--color-text); }
+.addon-options__stepper {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  height: 34px;
+  margin-left: auto;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.addon-options__step {
+  width: 34px;
+  height: 100%;
+  font-size: 18px;
+  color: var(--color-text);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.addon-options__quantity {
+  width: 30px;
+  height: 100%;
+  padding: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--color-text);
+  background: none;
+  border: 0;
+  -moz-appearance: textfield;
+}
+.addon-options__quantity::-webkit-outer-spin-button,
+.addon-options__quantity::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+.product-hero__sold {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.product-hero__sold-text {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-sale);
+}
+
+.product-hero__sold-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-sale);
+  flex-shrink: 0;
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+.product-hero__sold-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--color-border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.product-hero__sold-fill {
+  height: 100%;
+  width: var(--sold-pct, 89%);
+  background: var(--color-sale);
+  border-radius: 99px;
+}
+
+.product-hero__trust {
+  display: flex;
+  align-items: center;
+  gap: var(--size-sm);
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 10px 20px;
+  border: 1.5px solid var(--color-text);
+  border-radius: var(--radius-full);
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+.product-hero__trust-icon {
+  flex-shrink: 0;
+  color: var(--color-text);
+}
+
+.product-hero__stock-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--size-md);
+  margin-bottom: var(--size-md);
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+.product-hero__stock-divider::before,
+.product-hero__stock-divider::after { content: ''; flex: 1; height: 1.5px; background: var(--color-text); }
+
+.product-hero__faq {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-md);
+}
+.product-hero__faq-item {
+  background: #FFFFFF;
+  border: 1.5px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  padding: 0 var(--size-lg);
+}
+.product-hero__faq-question {
+  display: flex;
+  align-items: center;
+  gap: var(--size-md);
+  padding: var(--size-lg) 0;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--color-heading-soft);
+  list-style: none;
+  user-select: none;
+}
+.product-hero__faq-question::-webkit-details-marker { display: none; }
+.product-hero__faq-lead { flex-shrink: 0; color: var(--color-accent-soft); }
+.product-hero__faq-text { flex: 1; }
+.product-hero__faq-icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  transition: transform 0.2s ease;
+}
+.product-hero__faq-icon::before,
+.product-hero__faq-icon::after {
+  content: '';
+  position: absolute;
+  background: var(--color-text);
+}
+.product-hero__faq-icon::before {
+  top: 50%; left: 0;
+  width: 100%; height: 2px;
+  transform: translateY(-50%);
+}
+.product-hero__faq-icon::after {
+  left: 50%; top: 0;
+  width: 2px; height: 100%;
+  transform: translateX(-50%);
+}
+.product-hero__faq-item[open] .product-hero__faq-icon {
+  transform: rotate(45deg);
+}
+.product-hero__faq-answer {
+  padding: 0 0 var(--size-lg) calc(26px + var(--size-md));
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+.product-hero__faq-answer p { margin: 0; }
+{% endstylesheet %}
+
+{% javascript %}
+(function() {
+  const form = document.getElementById('product-form');
+  if (!form) return;
+
+  const variantIdInput = document.getElementById('variant-id');
+  const quantityInput = document.getElementById('quantity-input');
+  const featuredImg = document.getElementById('product-featured-image');
+  const quantityBtns = document.querySelectorAll('.product-hero__quantity-btn');
+  const thumbBtns = Array.from(document.querySelectorAll('.product-hero__thumb'));
+  const atcBtn = form.querySelector('.product-hero__atc');
+  const prevBtn = document.querySelector('.product-hero__arrow--prev');
+  const nextBtn = document.querySelector('.product-hero__arrow--next');
+  const mainMedia = document.querySelector('.product-hero__main-media');
+  const atcLabel = form.querySelector('.product-hero__atc-label');
+  const ctaPrice = form.querySelector('[data-cta-price-target]');
+  const ctaCompare = form.querySelector('[data-cta-compare-target]');
+  const packageInputs = document.querySelectorAll('.pkg-card__input');
+
+  const heroPrice = document.querySelector('[data-hero-price-target]');
+  const heroCompare = document.querySelector('[data-hero-compare-target]');
+  const heroSave = document.querySelector('[data-hero-save-target]');
+
+  // The buy button shows the whole order: the chosen package plus every selected add-on.
+  const money = new Intl.NumberFormat(atcBtn.dataset.moneyLocale, { style: 'currency', currency: atcBtn.dataset.moneyCurrency });
+  let basePriceCents = Number(atcBtn.dataset.basePriceCents) || 0;
+  let baseCompareCents = Number(atcBtn.dataset.baseCompareCents) || 0;
+  let addonsTotalCents = 0;
+
+  function renderCtaTotal() {
+    if (ctaPrice) ctaPrice.textContent = money.format((basePriceCents + addonsTotalCents) / 100);
+    if (!ctaCompare) return;
+    ctaCompare.hidden = baseCompareCents <= 0;
+    if (baseCompareCents > 0) ctaCompare.textContent = money.format((baseCompareCents + addonsTotalCents) / 100);
+  }
+
+  function updateCtaPrice(source) {
+    basePriceCents = Number(source.dataset.ctaPriceCents) || 0;
+    baseCompareCents = Number(source.dataset.ctaCompareCents) || 0;
+    renderCtaTotal();
+    if (heroPrice) heroPrice.textContent = source.dataset.ctaPrice;
+    if (heroCompare) {
+      heroCompare.textContent = source.dataset.ctaCompare;
+      heroCompare.hidden = !source.dataset.ctaCompare;
+    }
+    if (heroSave) {
+      const savePct = Number(source.dataset.ctaSave) || 0;
+      heroSave.textContent = heroSave.dataset.saveTemplate.replace('[percent]', savePct);
+      heroSave.hidden = savePct <= 0;
+    }
+  }
+
+  packageInputs.forEach(input => {
+    input.addEventListener('change', () => {
+      packageInputs.forEach(i => i.closest('.pkg-card').classList.toggle('is-selected', i.checked));
+      if (quantityInput) quantityInput.value = input.value;
+      updateCtaPrice(input);
+    });
+  });
+
+  let currentIndex = thumbBtns.findIndex(b => b.classList.contains('is-active'));
+  if (currentIndex < 0) currentIndex = 0;
+
+  // Scrolls only the thumbnail strip (never the page) so the active thumbnail is visible.
+  function scrollThumbIntoView(thumb) {
+    const strip = thumb.parentElement;
+    const thumbEnd = thumb.offsetLeft + thumb.offsetWidth;
+    if (thumb.offsetLeft < strip.scrollLeft) {
+      strip.scrollLeft = thumb.offsetLeft;
+    } else if (thumbEnd > strip.scrollLeft + strip.clientWidth) {
+      strip.scrollLeft = thumbEnd - strip.clientWidth;
+    }
+  }
+
+  function goToIndex(idx) {
+    if (thumbBtns.length === 0) return;
+    currentIndex = (idx + thumbBtns.length) % thumbBtns.length;
+    thumbBtns.forEach((b, i) => b.classList.toggle('is-active', i === currentIndex));
+    scrollThumbIntoView(thumbBtns[currentIndex]);
+    if (featuredImg) {
+      featuredImg.style.opacity = '0';
+      featuredImg.srcset = '';
+      featuredImg.src = thumbBtns[currentIndex].dataset.src;
+      featuredImg.onload = () => { featuredImg.style.opacity = '1'; };
+    }
+  }
+
+  thumbBtns.forEach((btn, idx) => btn.addEventListener('click', () => goToIndex(idx)));
+
+  if (prevBtn) prevBtn.addEventListener('click', () => goToIndex(currentIndex - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => goToIndex(currentIndex + 1));
+
+  if (mainMedia) {
+    let touchStartX = 0;
+    mainMedia.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+    mainMedia.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 50) goToIndex(diff > 0 ? currentIndex + 1 : currentIndex - 1);
+    }, { passive: true });
+  }
+
+  quantityBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      quantityBtns.forEach(b => { b.classList.remove('is-selected'); b.setAttribute('aria-pressed', 'false'); });
+      btn.classList.add('is-selected');
+      btn.setAttribute('aria-pressed', 'true');
+      if (quantityInput) quantityInput.value = btn.dataset.quantity;
+      updateCtaPrice(btn);
+    });
+  });
+
+  // Add-on quantity rows (one per variant): keep the add-on's switch and price in sync.
+  function sumSelectedAddons() {
+    let cents = 0;
+    document.querySelectorAll('.hero-addon-input:checked').forEach(checkedInput => {
+      checkedInput.closest('.hero-addons__item').querySelectorAll('[data-addon-row]').forEach(row => {
+        cents += (parseInt(row.querySelector('[data-addon-quantity]').value) || 0) * Number(row.dataset.priceCents);
+      });
+    });
+    return cents;
+  }
+
+  document.querySelectorAll('.hero-addons__item').forEach(item => {
+    const input = item.querySelector('.hero-addon-input');
+    const options = item.querySelector('[data-addon-options]');
+    if (!input || !options) return;
+
+    const rows = Array.from(options.querySelectorAll('[data-addon-row]'));
+    const priceEl = item.querySelector('.hero-addons__price');
+    const quantityOf = row => row.querySelector('[data-addon-quantity]');
+
+    function syncAddon() {
+      let totalQuantity = 0;
+      let totalCents = 0;
+      rows.forEach(row => {
+        const field = quantityOf(row);
+        const quantity = Math.min(Number(field.max), Math.max(0, parseInt(field.value) || 0));
+        field.value = quantity;
+        totalQuantity += quantity;
+        totalCents += quantity * Number(row.dataset.priceCents);
+      });
+      // Nothing selected means the add-on is off; show the single-unit price again.
+      if (totalQuantity === 0) {
+        input.checked = false;
+        options.hidden = true;
+        totalCents = Number(options.dataset.priceCents);
+      }
+      if (priceEl) priceEl.textContent = money.format(totalCents / 100);
+      addonsTotalCents = sumSelectedAddons();
+      renderCtaTotal();
+    }
+
+    input.addEventListener('change', () => {
+      options.hidden = !input.checked;
+      rows.forEach(row => { quantityOf(row).value = 0; });
+      if (input.checked) {
+        const defaultRow = options.querySelector('[data-addon-default]') || rows[0];
+        quantityOf(defaultRow).value = 1;
+      }
+      syncAddon();
+    });
+
+    rows.forEach(row => {
+      quantityOf(row).addEventListener('change', syncAddon);
+      row.querySelectorAll('[data-addon-step]').forEach(button => {
+        button.addEventListener('click', () => {
+          const field = quantityOf(row);
+          field.value = (parseInt(field.value) || 0) + Number(button.dataset.addonStep);
+          syncAddon();
+        });
+      });
+    });
+  });
+
+  // Adds the items and returns Shopify's response (with the re-rendered cart drawer when there is one), or null on failure.
+  async function addToCart(items, cartDrawer) {
+    const payload = cartDrawer ? { items, sections: cartDrawer.sectionId } : { items };
+    const res = await fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    return res.ok ? res.json() : null;
+  }
+
+  // One of each gift per order: skip gifts already in the cart so a second purchase is not charged for one.
+  async function getMissingGiftItems(giftVariantIds, giftFor) {
+    if (giftVariantIds.length === 0) return [];
+    let cartVariantIds = [];
+    try {
+      const cart = await (await fetch('/cart.js')).json();
+      cartVariantIds = cart.items.map(item => item.variant_id);
+    } catch {}
+    return giftVariantIds
+      .filter(id => !cartVariantIds.includes(id))
+      .map(id => ({ id, quantity: 1, properties: { _gift_for: giftFor } }));
+  }
+
+  form.addEventListener('submit', async (e) => {
+    const checkedAddons = document.querySelectorAll('.hero-addon-input:checked');
+    const giftVariantIds = Array.from(document.querySelectorAll('[data-free-gift-variant]'))
+      .map(el => parseInt(el.dataset.freeGiftVariant))
+      .filter(Boolean);
+    const cartDrawer = window.NurveCartDrawer;
+    // Without a drawer and with nothing extra to add, the plain form post to the cart page is enough.
+    if (!cartDrawer && checkedAddons.length === 0 && giftVariantIds.length === 0) return;
+
+    e.preventDefault();
+
+    const variantId = parseInt(variantIdInput.value);
+    const quantity = parseInt(quantityInput.value) || 1;
+    const items = [{ id: variantId, quantity: quantity }];
+
+    checkedAddons.forEach(input => {
+      input.closest('.hero-addons__item').querySelectorAll('[data-addon-row]').forEach(row => {
+        const quantity = parseInt(row.querySelector('[data-addon-quantity]').value) || 0;
+        if (quantity > 0) items.push({ id: parseInt(row.dataset.variantId), quantity });
+      });
+    });
+
+    const originalLabel = atcLabel.textContent;
+    atcLabel.textContent = atcBtn.dataset.addingLabel;
+    atcBtn.disabled = true;
+
+    const giftFor = document.querySelector('[data-free-gift-for]')?.dataset.freeGiftFor;
+    const giftItems = await getMissingGiftItems(giftVariantIds, giftFor);
+
+    try {
+      // A gift problem (e.g. it sold out) must never block the main purchase, so retry without gifts.
+      const added = await addToCart(items.concat(giftItems), cartDrawer)
+        || (giftItems.length > 0 && await addToCart(items, cartDrawer));
+      if (!added) throw new Error();
+      if (!cartDrawer) {
+        window.location.href = '/cart';
+        return;
+      }
+      cartDrawer.render(added.sections[cartDrawer.sectionId]);
+      cartDrawer.open();
+    } catch {
+      // The drawer could not take the items: fall back to the cart page, which shows Shopify's own error if any.
+      if (cartDrawer) window.location.href = '/cart';
+    }
+    atcLabel.textContent = originalLabel;
+    atcBtn.disabled = false;
+  });
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Product hero",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Popular add-ons"
+    },
+    {
+      "type": "text",
+      "id": "addons_title",
+      "label": "Add-ons heading",
+      "default": "Popular add-ons"
+    },
+    {
+      "type": "url",
+      "id": "addons_all_url",
+      "label": "\"All add ons\" link URL",
+      "info": "Optional. Shows a pill button linking to a collection or page."
+    },
+    { "type": "product", "id": "addon_product_1", "label": "Add-on product 1" },
+    { "type": "text", "id": "addon_label_1", "label": "Add-on 1 custom label", "info": "Optional — overrides the product title" },
+    { "type": "textarea", "id": "addon_copy_1", "label": "Add-on 1 benefit copy", "info": "2-3 short lines on why to add this" },
+    { "type": "product", "id": "addon_product_2", "label": "Add-on product 2" },
+    { "type": "text", "id": "addon_label_2", "label": "Add-on 2 custom label", "info": "Optional — overrides the product title" },
+    { "type": "textarea", "id": "addon_copy_2", "label": "Add-on 2 benefit copy", "info": "2-3 short lines on why to add this" },
+    { "type": "product", "id": "addon_product_3", "label": "Add-on product 3" },
+    { "type": "text", "id": "addon_label_3", "label": "Add-on 3 custom label", "info": "Optional — overrides the product title" },
+    { "type": "textarea", "id": "addon_copy_3", "label": "Add-on 3 benefit copy", "info": "2-3 short lines on why to add this" },
+    {
+      "type": "header",
+      "content": "Product info"
+    },
+    {
+      "type": "text",
+      "id": "badges",
+      "label": "Badges",
+      "info": "Comma-separated pills above the rating, e.g. Silent Alarm, Vibration Only. Leave empty to show no badges on desktop."
+    },
+    {
+      "type": "text",
+      "id": "badges_mobile",
+      "label": "Badges on mobile",
+      "info": "Comma-separated. Replaces the badges above on phones only. Leave empty to use the same badges everywhere."
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "info": "Replaces the product title. Wrap words in [brackets] to highlight them."
+    },
+    {
+      "type": "checkbox",
+      "id": "headline_marker",
+      "label": "Highlighter behind [bracketed] headline words",
+      "info": "Off: the words change colour instead.",
+      "default": false
+    },
+    { "type": "text", "id": "headline_note", "label": "Line under the headline", "info": "Smaller text right under the headline." },
+    {
+      "type": "text",
+      "id": "headline_pills",
+      "label": "Headline pills",
+      "info": "Comma-separated phrases shown as glass pills under the headline. Icons: {wifi-off} {screen-off} {moon} {wave} {bell-off} {band}."
+    },
+    {
+      "type": "text",
+      "id": "subheadline",
+      "label": "Subheadline",
+      "info": "Shown under the headline. Wrap key words in [brackets] to underline them. Icons: {moon} {wave} {bell-off} {band}."
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Button text",
+      "default": "Order Now"
+    },
+    {
+      "type": "text",
+      "id": "packages_title",
+      "label": "Packages heading",
+      "default": "Choose Your Package",
+      "info": "Add Package blocks to replace the quantity picker with bundle cards."
+    },
+    {
+      "type": "checkbox",
+      "id": "packages_band_image",
+      "label": "Show the clean wristband render on package cards",
+      "info": "Uses the image bundled with the theme instead of the product's main image.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "rating_text",
+      "label": "Rating text",
+      "info": "Shown above the title with filled stars. Example: 4.7 / 5 based on 225,000+ Customers"
+    },
+    {
+      "type": "richtext",
+      "id": "shortquote",
+      "label": "Testimonial quote",
+      "info": "Short quote shown below the title. Bold keywords for emphasis."
+    },
+    {
+      "type": "checkbox",
+      "id": "shortquote_stars",
+      "label": "Show 5 stars above the quote",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "shortquote_badge",
+      "label": "Quote badge text",
+      "info": "Shown next to the stars. Example: Verified buyer. Leave empty to hide."
+    },
+    {
+      "type": "text",
+      "id": "urgency_text",
+      "label": "Urgency text",
+      "info": "Shown in red with a dot indicator. Example: Due to Spring Sale, a few left in stock!"
+    },
+    {
+      "type": "header",
+      "content": "Feature bullets"
+    },
+    {
+      "type": "text",
+      "id": "feature_1",
+      "label": "Feature 1"
+    },
+    {
+      "type": "select",
+      "id": "feature_1_icon",
+      "label": "Feature 1 icon",
+      "options": [
+        { "value": "check", "label": "Checkmark" },
+        { "value": "person", "label": "Person" },
+        { "value": "bed", "label": "Bed" },
+        { "value": "speaker", "label": "Speaker off" },
+        { "value": "return", "label": "Return arrow" },
+        { "value": "shield", "label": "Shield" },
+        { "value": "truck", "label": "Truck" },
+        { "value": "star", "label": "Star" },
+        { "value": "bell_off", "label": "Notifications off" }
+      ],
+      "default": "check"
+    },
+    {
+      "type": "text",
+      "id": "feature_2",
+      "label": "Feature 2"
+    },
+    {
+      "type": "select",
+      "id": "feature_2_icon",
+      "label": "Feature 2 icon",
+      "options": [
+        { "value": "check", "label": "Checkmark" },
+        { "value": "person", "label": "Person" },
+        { "value": "bed", "label": "Bed" },
+        { "value": "speaker", "label": "Speaker off" },
+        { "value": "return", "label": "Return arrow" },
+        { "value": "shield", "label": "Shield" },
+        { "value": "truck", "label": "Truck" },
+        { "value": "star", "label": "Star" },
+        { "value": "bell_off", "label": "Notifications off" }
+      ],
+      "default": "check"
+    },
+    {
+      "type": "text",
+      "id": "feature_3",
+      "label": "Feature 3"
+    },
+    {
+      "type": "select",
+      "id": "feature_3_icon",
+      "label": "Feature 3 icon",
+      "options": [
+        { "value": "check", "label": "Checkmark" },
+        { "value": "person", "label": "Person" },
+        { "value": "bed", "label": "Bed" },
+        { "value": "speaker", "label": "Speaker off" },
+        { "value": "return", "label": "Return arrow" },
+        { "value": "shield", "label": "Shield" },
+        { "value": "truck", "label": "Truck" },
+        { "value": "star", "label": "Star" },
+        { "value": "bell_off", "label": "Notifications off" }
+      ],
+      "default": "check"
+    },
+    {
+      "type": "text",
+      "id": "feature_4",
+      "label": "Feature 4"
+    },
+    {
+      "type": "select",
+      "id": "feature_4_icon",
+      "label": "Feature 4 icon",
+      "options": [
+        { "value": "check", "label": "Checkmark" },
+        { "value": "person", "label": "Person" },
+        { "value": "bed", "label": "Bed" },
+        { "value": "speaker", "label": "Speaker off" },
+        { "value": "return", "label": "Return arrow" },
+        { "value": "shield", "label": "Shield" },
+        { "value": "truck", "label": "Truck" },
+        { "value": "star", "label": "Star" },
+        { "value": "bell_off", "label": "Notifications off" }
+      ],
+      "default": "check"
+    },
+    {
+      "type": "text",
+      "id": "feature_5",
+      "label": "Feature 5"
+    },
+    {
+      "type": "select",
+      "id": "feature_5_icon",
+      "label": "Feature 5 icon",
+      "options": [
+        { "value": "check", "label": "Checkmark" },
+        { "value": "person", "label": "Person" },
+        { "value": "bed", "label": "Bed" },
+        { "value": "speaker", "label": "Speaker off" },
+        { "value": "return", "label": "Return arrow" },
+        { "value": "shield", "label": "Shield" },
+        { "value": "truck", "label": "Truck" },
+        { "value": "star", "label": "Star" },
+        { "value": "bell_off", "label": "Notifications off" }
+      ],
+      "default": "bell_off"
+    },
+    {
+      "type": "text",
+      "id": "feature_6",
+      "label": "Feature 6"
+    },
+    {
+      "type": "select",
+      "id": "feature_6_icon",
+      "label": "Feature 6 icon",
+      "options": [
+        { "value": "check", "label": "Checkmark" },
+        { "value": "person", "label": "Person" },
+        { "value": "bed", "label": "Bed" },
+        { "value": "speaker", "label": "Speaker off" },
+        { "value": "return", "label": "Return arrow" },
+        { "value": "shield", "label": "Shield" },
+        { "value": "truck", "label": "Truck" },
+        { "value": "star", "label": "Star" },
+        { "value": "bell_off", "label": "Notifications off" }
+      ],
+      "default": "shield"
+    },
+    {
+      "type": "header",
+      "content": "Below the button"
+    },
+    {
+      "type": "text",
+      "id": "low_stock_text",
+      "label": "Low stock divider text",
+      "default": "Low stock - selling fast",
+      "info": "Shows above the button only when Shopify-tracked inventory is at or below the threshold."
+    },
+    {
+      "type": "number",
+      "id": "low_stock_threshold",
+      "label": "Low stock threshold (units)",
+      "default": 20
+    },
+    {
+      "type": "text",
+      "id": "countdown_label",
+      "label": "Countdown label",
+      "default": "Free Shipping ends in"
+    },
+    {
+      "type": "text",
+      "id": "countdown_end",
+      "label": "Offer ends at",
+      "info": "Format: 2026-10-31 23:59 (store time zone). The countdown hides when empty or after this time."
+    },
+    {
+      "type": "richtext",
+      "id": "tracker_alert",
+      "label": "Sales tracker alert",
+      "info": "Top line of the tracker box. The box only shows once you add Sales tracker row blocks."
+    },
+    {
+      "type": "text",
+      "id": "tracker_footnote",
+      "label": "Sales tracker footnote",
+      "info": "Small text under the box, e.g. when you last updated the numbers."
+    },
+    {
+      "type": "header",
+      "content": "Sold bar & trust badge"
+    },
+    {
+      "type": "number",
+      "id": "sold_pct",
+      "label": "% sold (e.g. 89)",
+      "default": 89
+    },
+    {
+      "type": "text",
+      "id": "sold_label",
+      "label": "Sold bar label",
+      "default": "Only a few left in stock"
+    },
+    {
+      "type": "text",
+      "id": "trust_title",
+      "label": "Trust badge title",
+      "default": "30-Day Money Back Guarantee"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "free_gift",
+      "name": "Free gift",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Gift product",
+          "info": "Added to the cart with every order. Create a Shopify automatic discount (Buy X get Y, 100% off, 1 per order) for this product, or checkout will charge for it. Leave empty for display-only perks like free shipping."
+        },
+        { "type": "text", "id": "title", "label": "Title", "info": "Defaults to the product title." },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Defaults to the product image. Without either, a box emoji is shown." },
+        { "type": "text", "id": "value", "label": "Value", "info": "e.g. $4.95, shown as \"($4.95 value)\". Defaults to the product's price. Use the real price people would otherwise pay." },
+        {
+          "type": "checkbox",
+          "id": "add_to_cart",
+          "label": "Add gift product to cart automatically",
+          "default": false,
+          "info": "Only tick this once a Shopify automatic discount makes this product free, otherwise customers are charged for it. Unticked, you must pack the gift into each order yourself."
+        }
+      ]
+    },
+    {
+      "type": "sales_row",
+      "name": "Sales tracker row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "October" },
+        { "type": "text", "id": "status", "label": "Status", "info": "e.g. Sold Out, 80% Sold. Use your real numbers." },
+        { "type": "text", "id": "detail", "label": "Detail", "info": "e.g. (400 of 500 units, 100 left)" },
+        { "type": "checkbox", "id": "highlight", "label": "Highlight as current", "default": false }
+      ]
+    },
+    {
+      "type": "package",
+      "name": "Package",
+      "settings": [
+        { "type": "range", "id": "quantity", "label": "Units in package", "min": 1, "max": 10, "step": 1, "default": 1 },
+        { "type": "text", "id": "title", "label": "Title", "default": "Buy 1 Nurve" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle" },
+        {
+          "type": "range", "id": "discount_percent", "label": "Discount %", "min": 0, "max": 70, "step": 1, "unit": "%", "default": 0,
+          "info": "Create a matching automatic discount in Shopify Admin (Discounts), or checkout will charge full price."
+        },
+        {
+          "type": "number", "id": "discount_amount", "label": "Fixed discount per unit (cents)", "default": 0,
+          "info": "e.g. 645 = 6,45 € off each unit. Must match an \"Amount off products\" automatic discount (fixed amount, applied to each item)."
+        },
+        {
+          "type": "range", "id": "free_units", "label": "Free units", "min": 0, "max": 5, "step": 1, "default": 0,
+          "info": "Units included free, e.g. 1 for pay 3 get 4. Must match a \"Buy X get Y\" automatic discount."
+        },
+        {
+          "type": "range", "id": "save_percent_label", "label": "Saving % shown by the price", "min": 0, "max": 70, "step": 1, "unit": "%", "default": 0,
+          "info": "0 = worked out from the prices. Set it to show a rounder number, never higher than the real saving."
+        },
+        { "type": "text", "id": "tag", "label": "Corner tag", "info": "e.g. BEST VALUE. Leave empty to hide." },
+        {
+          "type": "select", "id": "tag_style", "label": "Tag color",
+          "options": [
+            { "value": "primary", "label": "Deep purple" },
+            { "value": "secondary", "label": "Light purple" },
+            { "value": "highlight", "label": "Yellow" }
+          ],
+          "default": "primary"
+        },
+        { "type": "text", "id": "perks", "label": "Perk pills", "info": "Comma-separated, e.g. Free Shipping, Free Travel Pouch. Only list perks you actually include." },
+        { "type": "checkbox", "id": "selected", "label": "Selected by default", "default": false }
+      ]
+    },
+    {
+      "type": "hero_faq_item",
+      "name": "FAQ item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Will this actually wake me up?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer",
+          "default": "Yes. The vibration motor is strong enough to reliably wake most sleepers, including heavy sleepers."
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

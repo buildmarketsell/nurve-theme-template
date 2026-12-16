@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "contact_form": {
+      "type": "contact-form",
+      "settings": {
+        "eyebrow": "Contacto",
+        "heading": "Estamos aquí para ayudarte",
+        "text": "¿Tienes dudas sobre tu pedido o sobre el producto, o simplemente quieres saludarnos? Escríbenos y te responderemos lo antes posible.",
+        "email": "hola@tudominio.com",
+        "phone": "[TU TELÉFONO]",
+        "response_time": "Solemos responder en menos de 24 horas",
+        "success_message": "Mensaje enviado. Te responderemos en menos de 24 horas."
+      }
+    }
+  },
+  "order": [
+    "contact_form"
+  ]
+}

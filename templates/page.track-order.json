@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "main": {
+      "type": "track-order",
+      "blocks": {
+        "step_1": { "type": "step", "settings": { "text": "Pulsa «Ver mi pedido» y escribe el mismo email que usaste al hacer tu compra." } },
+        "step_2": { "type": "step", "settings": { "text": "Te enviaremos a ese email un código de 6 cifras. Escríbelo para entrar. No necesitas contraseña." } },
+        "step_3": { "type": "step", "settings": { "text": "Verás tu pedido con su estado y, cuando salga del almacén, el número de seguimiento del envío." } }
+      },
+      "block_order": ["step_1", "step_2", "step_3"],
+      "settings": {
+        "heading": "Sigue tu pedido",
+        "intro": "Consulta en qué punto está tu pedido en tres pasos.",
+        "button_text": "Ver mi pedido",
+        "help_text": "¿No encuentras tu pedido o no te llega el código?",
+        "help_link_text": "Escríbenos",
+        "help_link": "/pages/contact"
+      }
+    }
+  },
+  "order": ["main"]
+}

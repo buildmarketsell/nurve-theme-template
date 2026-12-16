@@ -1,0 +1,56 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "legal_pages": "aviso-legal, politica-de-cookies, desistir-del-contrato",
+        "legal_label": "Información legal",
+        "disclaimer": "<p>Este sitio no forma parte del sitio web de Facebook ni de Meta Platforms, Inc. Además, este sitio no está respaldado por Facebook de ninguna manera. FACEBOOK es una marca comercial de Meta Platforms, Inc.</p>"
+      }
+    },
+    "cart_drawer": {
+      "type": "cart-drawer",
+      "blocks": {
+        "trust_rating": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "star",
+            "text": "Valoración 4,7/5\nMás de 10.000 clientes"
+          }
+        },
+        "trust_guarantee": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "shield",
+            "text": "Garantía de devolución\nde 30 días"
+          }
+        },
+        "trust_shipping": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "box",
+            "text": "Envío\ngratis"
+          }
+        }
+      },
+      "block_order": [
+        "trust_rating",
+        "trust_guarantee",
+        "trust_shipping"
+      ],
+      "settings": {
+        "shipping_message": "¡Has conseguido envío GRATIS!",
+        "gift_product": "",
+        "gift_heading": "¡Regalo desbloqueado!",
+        "gift_title": "Antifaz 3D para dormir",
+        "gift_value": "15,99 €"
+      }
+    }
+  },
+  "order": [
+    "footer",
+    "cart_drawer"
+  ]
+}

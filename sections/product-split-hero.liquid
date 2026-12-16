@@ -1,0 +1,319 @@
+{%- comment -%}
+  Split product hero for product pages or the home page: text on the left (rating line, headline,
+  headline pills, subheadline with [underlined] words and icon tokens, bullets, note) and
+  the product cutout on the right. Grid paper at the top fades into a full-width dawn sky.
+{%- endcomment -%}
+
+{%- liquid
+  assign image_alt = product.title | default: shop.name
+-%}
+
+<section class="split-hero{% if section.settings.sky_image != blank %} split-hero--image{% endif %}"{% if section.settings.sky_image != blank %} style="--sky-image: url('{{ section.settings.sky_image | image_url: width: 2400 }}');"{% endif %}>
+  {%- render 'announcement-bar', text: section.settings.announcement -%}
+
+  <div class="split-hero__inner container">
+    <div class="split-hero__text">
+      {%- if section.settings.rating_text != blank -%}
+        <div class="split-hero__rating">
+          <span class="split-hero__stars" aria-hidden="true">
+            {%- for i in (1..5) -%}
+              <svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.9z"/></svg>
+            {%- endfor -%}
+          </span>
+          <span>{{ section.settings.rating_text | escape }}</span>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.headline != blank -%}
+        <h2 class="split-hero__headline">
+          {%- render 'highlight-text', text: section.settings.headline, mark_class: 'text-marker' -%}
+          {%- assign headline_pills = section.settings.headline_pills | split: ',' -%}
+          {%- if headline_pills.size > 0 -%}
+            <span class="split-hero__pills">
+              {%- for pill in headline_pills -%}
+                {%- assign pill_text = pill | strip -%}
+                <span class="split-hero__pill">{%- render 'keyword-text', text: pill_text -%}</span>
+              {%- endfor -%}
+            </span>
+          {%- endif -%}
+        </h2>
+      {%- endif -%}
+
+      {%- if section.settings.subheadline != blank -%}
+        <p class="split-hero__sub">{%- render 'keyword-text', text: section.settings.subheadline -%}</p>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="split-hero__bullets">
+          {%- for block in section.blocks -%}
+            <li class="split-hero__bullet" {{ block.shopify_attributes }}>
+              <span class="split-hero__check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              {{ block.settings.text | escape }}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if section.settings.note != blank -%}
+        <p class="split-hero__note">{{ section.settings.note | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="split-hero__media">
+      {%- if section.settings.product_image != blank -%}
+        {{ section.settings.product_image | image_url: width: 1200 | image_tag: class: 'split-hero__product', loading: 'eager', sizes: '(min-width: 990px) 40vw, 90vw', alt: image_alt }}
+      {%- else -%}
+        <img class="split-hero__product" src="{{ 'story-hero-product.png' | asset_url }}" alt="{{ image_alt | escape }}" width="994" height="1278" loading="eager">
+      {%- endif -%}
+
+      {%- if section.settings.show_clouds -%}
+        <img class="split-hero__cloud split-hero__cloud--back" src="{{ 'cloud-puff.webp' | asset_url }}" alt="" width="658" height="443" loading="eager" aria-hidden="true">
+        <img class="split-hero__cloud split-hero__cloud--top" src="{{ 'cloud-wide.webp' | asset_url }}" alt="" width="697" height="266" loading="eager" aria-hidden="true">
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+/* Sky colours are section-scoped: a painterly dawn used inside the product card. */
+.split-hero {
+  --sky-high: #CFE0F2;
+  --sky-mid: #B9D3EE;
+  --sky-low: #F3DCCB;
+  /* Softer graphite for the headline so the huge type reads lighter than body black. */
+  --split-headline: var(--color-heading-soft);
+  /* Pill and bullet text sit a step lighter than the headline. */
+  --split-pill-text: #4A4A52;
+  /* Frosted glass shared by the headline pills and the bullet checks. */
+  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(207, 224, 242, 0.55) 100%);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.95);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -2px 6px rgba(185, 211, 238, 0.35),
+    0 10px 30px rgba(29, 29, 31, 0.08),
+    0 2px 6px rgba(29, 29, 31, 0.05);
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(40% 18% at 12% 72%, rgba(255, 255, 255, 0.9), transparent 70%),
+    radial-gradient(34% 16% at 88% 64%, rgba(255, 255, 255, 0.85), transparent 70%),
+    radial-gradient(50% 18% at 55% 96%, rgba(255, 255, 255, 0.8), transparent 72%),
+    linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg) 30%, var(--sky-high) 58%, var(--sky-mid) 78%, var(--sky-low) 100%);
+}
+/* Optional painted sky image replaces the gradient, with the same fade from the page background. */
+.split-hero--image {
+  background-image: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg) 25%, transparent 60%), var(--sky-image);
+  background-size: cover;
+  background-position: center bottom;
+}
+/* Faint grid paper over the top of the hero, fading out before the sky. */
+.split-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(29, 29, 31, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 29, 31, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 25%, transparent 60%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 25%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Two equal-height columns: the product column stretches to match the text block. */
+.split-hero__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--size-xl);
+  padding-block: var(--size-2xl);
+}
+.split-hero__text { display: flex; flex-direction: column; justify-content: center; }
+
+.split-hero__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-sm);
+  margin-bottom: var(--size-lg);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.split-hero__stars { display: inline-flex; gap: 2px; color: var(--color-star); }
+/* Phones: shrink the rating line so the stars and the text share one row. */
+@media (max-width: 480px) {
+  .split-hero__rating { font-size: clamp(10px, 3vw, 13px); letter-spacing: 0.04em; }
+  .split-hero__stars { flex-shrink: 0; }
+  .split-hero__stars svg { width: 14px; height: 14px; }
+}
+
+.split-hero__headline {
+  margin-bottom: var(--size-lg);
+  font-size: clamp(40px, 4.8vw, 76px);
+  line-height: 0.95;
+  text-wrap: pretty;
+  color: var(--split-headline);
+}
+/* Spanish words run longer: a smaller size keeps "La alarma de vibración" on one line so the headline sets in three. */
+.split-hero__headline:lang(es) { font-size: clamp(26px, 8.2vw, 54px); }
+@media (min-width: 990px) {
+  .split-hero__headline:lang(es) { font-size: clamp(38px, 4.1vw, 54px); }
+}
+
+/* Headline pills: frosted glass tinted with the sky colours, sitting on their own line. */
+.split-hero__pills { display: flex; flex-wrap: wrap; gap: 0.18em; margin-top: 0.22em; }
+.split-hero__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22em;
+  padding: 0.12em 0.42em 0.16em;
+  border-radius: var(--radius-full);
+  font-size: 0.56em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--split-pill-text);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+.split-hero__pill .inline-icon { width: 0.72em; height: 0.72em; margin: 0; opacity: 0.7; stroke-width: 2.4; }
+
+.split-hero__sub {
+  max-width: 28em;
+  font-size: clamp(19px, 1.6vw, 24px);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--color-text-muted);
+}
+.split-hero__sub .inline-icon { color: var(--color-text); }
+
+.split-hero__bullets { display: grid; gap: 14px; margin-top: var(--size-xl); }
+.split-hero__bullet {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--split-pill-text);
+}
+.split-hero__check {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  color: var(--split-headline);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.split-hero__note { margin-top: var(--size-lg); font-size: 15px; color: var(--color-text-muted); }
+
+.split-hero__media { position: relative; display: flex; align-items: center; justify-content: center; min-height: 320px; }
+.split-hero__product { position: relative; z-index: 2; width: 100%; max-width: 360px; height: auto; max-height: 100%; object-fit: contain; }
+
+/* Cloud cutouts behind the band: the puffy one at the bottom, the wide one larger at the top.
+   Slightly see-through and feathered at the edges so they melt into the sky instead of sitting on it. */
+.split-hero__cloud {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  filter: brightness(1.08) saturate(0.85);
+  animation: split-hero-drift 18s ease-in-out infinite alternate;
+}
+.split-hero__cloud--back {
+  z-index: 1;
+  width: 66%;
+  left: -6%;
+  bottom: -2%;
+  opacity: 0.82;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 98%);
+}
+.split-hero__cloud--top {
+  z-index: 1;
+  width: 72%;
+  right: -10%;
+  top: -2%;
+  opacity: 0.7;
+  transform: scaleX(-1);
+  animation-name: split-hero-drift-flip;
+  animation-duration: 26s;
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 55%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 60% 70% at 50% 55%, #000 55%, transparent 100%);
+}
+@keyframes split-hero-drift { from { translate: -10px 0; } to { translate: 14px -4px; } }
+@keyframes split-hero-drift-flip { from { translate: 8px 0; } to { translate: -12px 3px; } }
+@media (prefers-reduced-motion: reduce) { .split-hero__cloud { animation: none; } }
+
+@media (min-width: 990px) {
+  .split-hero__inner { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--size-2xl); padding-block: var(--size-3xl); }
+  .split-hero__media { min-height: 0; }
+  .split-hero__product { max-width: 340px; }
+}
+/* Stacked layout: flatten the text column so the product sits between the headline and the copy. */
+@media (max-width: 989px) {
+  .split-hero__inner { gap: 0; }
+  .split-hero__text { display: contents; }
+  .split-hero__rating { order: 1; justify-self: start; }
+  .split-hero__headline { order: 2; }
+  .split-hero__media { order: 3; margin-bottom: var(--size-lg); }
+  .split-hero__sub { order: 4; }
+  .split-hero__bullets { order: 5; }
+  .split-hero__note { order: 6; }
+}
+@media (max-width: 749px) {
+  .split-hero__inner { padding-block: var(--size-xl); }
+  .split-hero__media { min-height: 280px; }
+  .split-hero__product { max-width: 220px; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Split hero",
+  "settings": [
+    { "type": "text", "id": "announcement", "label": "Announcement bar", "info": "Leave empty to hide." },
+    { "type": "text", "id": "rating_text", "label": "Rating line", "info": "Use your real review count. Stars only show when this is filled in." },
+    { "type": "text", "id": "headline", "label": "Headline", "default": "The [Silent] Vibration Alarm That Wakes Only You.", "info": "Wrap a word in [brackets] to highlight it." },
+    {
+      "type": "text", "id": "headline_pills", "label": "Headline pills", "default": "{wifi-off} No EMFs., {screen-off} No Screen.",
+      "info": "Comma-separated phrases shown as glass pills under the headline. Icons: {wifi-off} {screen-off} {moon} {wave} {bell-off} {band}."
+    },
+    {
+      "type": "text", "id": "subheadline", "label": "Subheadline",
+      "info": "Wrap key words in [brackets] to underline them. Add icons with {moon} {wave} {bell-off} {band}.",
+      "default": "Nurve wakes you with {wave} [vibration], not sound. [No screen], [no app], [no EMFs], while your loved ones keep {moon} [sleeping]."
+    },
+    { "type": "text", "id": "note", "label": "Note under subheadline", "info": "e.g. your real customer count." },
+    { "type": "image_picker", "id": "sky_image", "label": "Sky background", "info": "Optional painted sky for the lower part of the hero. Leave empty for the built-in dawn gradient." },
+    { "type": "checkbox", "id": "show_clouds", "label": "Show clouds around the product", "default": true },
+    { "type": "image_picker", "id": "product_image", "label": "Product cutout", "info": "Transparent PNG. Defaults to the Nurve band cutout in theme assets." }
+  ],
+  "blocks": [
+    {
+      "type": "bullet",
+      "name": "Bullet",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "No Sound, Just Strong Vibrations" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Split hero" }
+  ]
+}
+{% endschema %}

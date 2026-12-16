@@ -1,0 +1,47 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "about_hero": {
+      "type": "about-hero",
+      "blocks": {
+        "v1": {
+          "type": "value",
+          "settings": {
+            "title": "Con base científica",
+            "text": "Cada decisión de producto se apoya en la ciencia del sueño y en la investigación sobre rendimiento humano."
+          }
+        },
+        "v2": {
+          "type": "value",
+          "settings": {
+            "title": "Hecho para profesionales",
+            "text": "Pensado para quienes cuidan su cuerpo como un sistema de alto rendimiento."
+          }
+        },
+        "v3": {
+          "type": "value",
+          "settings": {
+            "title": "Honestidad ante todo",
+            "text": "Sin reseñas falsas ni cifras infladas. Dejamos que el producto hable por sí solo."
+          }
+        }
+      },
+      "settings": {
+        "eyebrow": "Sobre Nurve",
+        "heading": "Hemos creado el despertador con el que sí quieres despertarte",
+        "text": "Nurve nació para profesionales que saben que el descanso también es rendimiento y que la forma de despertarse marca todo el día."
+      }
+    }
+  },
+  "order": [
+    "about_hero"
+  ]
+}

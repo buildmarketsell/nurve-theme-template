@@ -1,0 +1,41 @@
+{%- comment -%}
+  Alert box with rows the merchant fills in (e.g. real monthly batch numbers).
+  Hidden until at least one row exists. Params: rows (sales_row blocks), alert, footnote
+{%- endcomment -%}
+{%- if rows.size > 0 -%}
+  <div class="sales-tracker">
+    {%- if alert != blank -%}
+      <div class="sales-tracker__alert">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z" fill="var(--color-highlight)" stroke="var(--color-accent)" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 10v5M12 18h.01" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round"/></svg>
+        <div class="sales-tracker__alert-text">{{ alert }}</div>
+      </div>
+    {%- endif -%}
+    {%- for row in rows -%}
+      <div class="sales-tracker__row{% if row.settings.highlight %} is-current{% endif %}" {{ row.shopify_attributes }}>
+        <span class="sales-tracker__label">{{ row.settings.label | escape }}</span>
+        <span class="sales-tracker__status">
+          <strong>{{ row.settings.status | escape }}</strong>
+          {%- if row.settings.detail != blank -%}<span>{{ row.settings.detail | escape }}</span>{%- endif -%}
+        </span>
+      </div>
+    {%- endfor -%}
+  </div>
+  {%- if footnote != blank -%}
+    <p class="sales-tracker__footnote">{{ footnote | escape }}</p>
+  {%- endif -%}
+
+  <style>
+  .sales-tracker { border: 1.5px solid #F3D9C9; border-radius: var(--radius-md); overflow: hidden; background: #FFFFFF; }
+  .sales-tracker__alert { display: flex; gap: var(--size-md); align-items: flex-start; padding: var(--size-md) var(--size-lg); background: #FBF0E9; border-bottom: 1.5px solid #F3D9C9; font-size: 17px; line-height: 1.45; color: var(--color-text); }
+  .sales-tracker__alert svg { flex-shrink: 0; margin-top: 2px; }
+  .sales-tracker__alert-text p { margin: 0; }
+  .sales-tracker__alert-text strong { font-weight: 800; }
+  .sales-tracker__row { display: flex; justify-content: space-between; align-items: center; gap: var(--size-md); padding: var(--size-md) var(--size-lg); background: var(--color-surface); }
+  .sales-tracker__row + .sales-tracker__row { border-top: 1px solid var(--color-border); }
+  .sales-tracker__row.is-current { background: var(--color-highlight-soft); }
+  .sales-tracker__label { font-size: 18px; font-weight: 800; text-transform: uppercase; color: var(--color-accent); }
+  .sales-tracker__status { display: flex; flex-direction: column; align-items: flex-end; text-align: right; font-size: 15px; color: var(--color-text-muted); }
+  .sales-tracker__status strong { font-size: 18px; font-weight: 800; color: var(--color-text); }
+  .sales-tracker__footnote { margin-top: calc(var(--size-md) * -1); text-align: center; font-size: 14px; color: var(--color-text-muted); }
+  </style>
+{%- endif -%}

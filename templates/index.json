@@ -1,0 +1,177 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "image_desktop": "shopify://shop_images/hero-desktop_5.png",
+        "image_mobile": "shopify://shop_images/hero-mobile_5.png",
+        "rating_show": true,
+        "rating_text": "4,7/5 | Más de 10.000 clientes satisfechos",
+        "heading": "Duerme más profundo.  Despierta descansado.",
+        "subheading": "Despertador de vibración para la muñeca que mejora tu sueño y te despierta sin ruido ni picos de cortisol.",
+        "cta_label": "Comprar ahora",
+        "cta_url": "/products/vibrationalarm",
+        "cta_secondary_label": "",
+        "cta_secondary_url": ""
+      },
+      "disabled": true
+    },
+    "trust_bar": {
+      "type": "trust-bar",
+      "settings": {
+        "stat_1_value": "+10.000",
+        "stat_1_label": "Clientes satisfechos",
+        "stat_2_label": "Valoración media de 4,7 / 5",
+        "stat_3_value": "30 días",
+        "stat_3_label": "Garantía de devolución"
+      },
+      "disabled": true
+    },
+    "feature_showcase": {
+      "type": "feature-showcase",
+      "blocks": {
+        "showcase_item_1": {
+          "type": "showcase_item",
+          "settings": {
+            "image": "shopify://shop_images/ChatGPT_Image_Jun_12_2026_07_17_36_PM.png",
+            "title": "Cero distracciones",
+            "text": "100% sin conexión. Sin Bluetooth, wifi ni notificaciones. Un dispositivo sencillo que te ayuda a dar lo mejor de ti.",
+            "stat_1_value": "0",
+            "stat_1_label": "DISTRACCIONES",
+            "stat_2_value": "",
+            "stat_2_label": ""
+          }
+        },
+        "showcase_item_2": {
+          "type": "showcase_item",
+          "settings": {
+            "image": "shopify://shop_images/ChatGPT_Image_Jun_10_2026_06_29_35_PM.png",
+            "title": "Despertar silencioso",
+            "text": "Despiértate sin molestar a tu pareja. Sin alarmas ruidosas, solo una vibración en tu muñeca que solo notas tú.",
+            "stat_1_value": "0 dB",
+            "stat_1_label": "Nivel de ruido",
+            "stat_2_value": "100%",
+            "stat_2_label": "Silencioso"
+          }
+        },
+        "showcase_item_3": {
+          "type": "showcase_item",
+          "settings": {
+            "image": "shopify://shop_images/ChatGPT_Image_Jun_10_2026_06_38_45_PM.png",
+            "title": "Batería de más de 14 días",
+            "text": "Prográmala y olvídate. Hasta 14 días con una sola carga de 1 hora. Carga rápida por USB cuando la necesites.",
+            "stat_1_value": "20",
+            "stat_1_label": "Días (pro)",
+            "stat_2_value": "USB",
+            "stat_2_label": "Carga rápida"
+          }
+        }
+      },
+      "block_order": [
+        "showcase_item_1",
+        "showcase_item_2",
+        "showcase_item_3"
+      ],
+      "settings": {
+        "eyebrow": "Cambia tus mañanas.",
+        "heading": "Programa, ponte, despierta"
+      },
+      "disabled": true
+    },
+    "brand_story": {
+      "type": "brand-story",
+      "settings": {
+        "image": "shopify://shop_images/ChatGPT_Image_Jun_12_2026_07_17_36_PM.png",
+        "image_position": "left",
+        "eyebrow": "Nuestra historia",
+        "heading": "Nació porque las mañanas no funcionaban",
+        "text": "<p>Creamos Nurve después de años despertándonos aturdidos, estresados y con retraso. Los despertadores llevaban décadas sin cambiar: seguían hechos para sobresaltarte y llenarte el cuerpo de cortisol antes de poner un pie en el suelo.</p><p>Hicimos Nurve para profesionales que saben que la forma de despertarse marca el resto del día. Vibración silenciosa, a la hora justa y sin molestar a nadie.</p>",
+        "cta_label": "",
+        "cta_url": "/pages/about"
+      },
+      "disabled": true
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "eyebrow": "Mantente al día",
+        "heading": "Consejos para dormir mejor y ofertas exclusivas, cada semana",
+        "subheading": "Únete a más de 10.000 profesionales que ya han mejorado sus mañanas.",
+        "placeholder": "Tu correo electrónico",
+        "button_label": "Suscribirme",
+        "success_message": "Ya estás dentro. Te hemos enviado un correo de bienvenida.",
+        "disclaimer": "Sin spam. Date de baja cuando quieras."
+      },
+      "disabled": true
+    },
+    "sky_hero": {
+      "type": "product-sky-hero",
+      "blocks": {
+        "badge_1": {
+          "type": "badge",
+          "settings": {
+            "value": "0 dB",
+            "label": "silenciosa"
+          }
+        },
+        "badge_2": {
+          "type": "badge",
+          "settings": {
+            "value": "14 días",
+            "label": "de batería"
+          }
+        },
+        "badge_3": {
+          "type": "badge",
+          "settings": {
+            "value": "Sin wifi",
+            "label": "ni Bluetooth"
+          }
+        },
+        "badge_4": {
+          "type": "badge",
+          "settings": {
+            "value": "Sin app",
+            "label": "un solo botón"
+          }
+        }
+      },
+      "block_order": [
+        "badge_1",
+        "badge_2",
+        "badge_3",
+        "badge_4"
+      ],
+      "settings": {
+        "announcement": "",
+        "rating_text": "MÁS DE 10.000 CLIENTES SATISFECHOS",
+        "headline": "La alarma de vibración silenciosa que solo te despierta a ti. Sin ondas electromagnéticas. Sin pantalla.",
+        "subheadline": "Nurve te despierta con {wave} [vibración], no con sonido. [Sin pantalla], [sin app], [sin ondas electromagnéticas], mientras los tuyos siguen {moon} [durmiendo].",
+        "cta_text": "Comprar Nurve",
+        "cta_link": "",
+        "show_price": true,
+        "secondary_text": "Cómo funciona",
+        "secondary_link": "",
+        "note": "Más de 10.000 madrugadores se despiertan con Nurve",
+        "product": "nurve-wristband"
+      }
+    }
+  },
+  "order": [
+    "sky_hero",
+    "hero",
+    "trust_bar",
+    "feature_showcase",
+    "brand_story",
+    "newsletter"
+  ]
+}

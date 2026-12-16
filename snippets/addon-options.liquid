@@ -1,0 +1,41 @@
+{%- comment -%}
+  Per-variant quantity steppers for one add-on in the product hero, so a customer can mix
+  variants (e.g. 1 White + 1 Purple). Hidden until the add-on is switched on; the hero script
+  reads these rows on submit and keeps the add-on's price in sync.
+  Params: addon (product), selected_variant, index
+{%- endcomment -%}
+{%- assign addon_max_quantity = 10 -%}
+<div class="addon-options" data-addon-options data-price-cents="{{ selected_variant.price }}" hidden>
+  {%- for variant in addon.variants -%}
+    <div
+      class="addon-options__row{% unless variant.available %} is-unavailable{% endunless %}"
+      data-addon-row
+      data-variant-id="{{ variant.id }}"
+      data-price-cents="{{ variant.price }}"
+      {%- if variant.id == selected_variant.id %} data-addon-default{% endif -%}
+    >
+      <span class="addon-options__label" id="hero-addon-{{ index }}-variant-{{ forloop.index }}">
+        {%- if addon.has_only_default_variant -%}
+          {{ 'products.product.quantity' | t }}
+        {%- else -%}
+          {{ variant.title | escape }}
+        {%- endif -%}
+      </span>
+      <div class="addon-options__stepper" role="group" aria-labelledby="hero-addon-{{ index }}-variant-{{ forloop.index }}">
+        <button type="button" class="addon-options__step" data-addon-step="-1" aria-label="{{ 'cart.decrease_quantity' | t }}"{% unless variant.available %} disabled{% endunless %}>−</button>
+        <input
+          class="addon-options__quantity"
+          type="number"
+          inputmode="numeric"
+          data-addon-quantity
+          value="0"
+          min="0"
+          max="{{ addon_max_quantity }}"
+          aria-label="{{ 'products.product.quantity' | t }}"
+          {%- unless variant.available %} disabled{% endunless -%}
+        >
+        <button type="button" class="addon-options__step" data-addon-step="1" aria-label="{{ 'cart.increase_quantity' | t }}"{% unless variant.available %} disabled{% endunless %}>+</button>
+      </div>
+    </div>
+  {%- endfor -%}
+</div>

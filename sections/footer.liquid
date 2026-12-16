@@ -1,0 +1,105 @@
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <a href="{{ routes.root_url }}" class="site-footer__logo">
+      {%- if section.settings.logo != blank -%}
+        {{- section.settings.logo | image_url: width: 140 | image_tag: alt: shop.name, loading: 'lazy' -}}
+      {%- else -%}
+        <span class="site-footer__logo-text">{{ shop.name }}</span>
+      {%- endif -%}
+    </a>
+
+    {%- liquid
+      assign legal_page_handles = section.settings.legal_pages | split: ','
+    -%}
+    <nav class="site-footer__legal" aria-label="{{ section.settings.legal_label | escape }}">
+      {%- for handle in legal_page_handles -%}
+        {%- liquid
+          assign legal_handle = handle | strip
+          assign legal_page = pages[legal_handle]
+        -%}
+        {%- if legal_page.title != blank -%}
+          <a href="{{ legal_page.url }}">{{ legal_page.title }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+      {%- for policy in shop.policies -%}
+        <a href="{{ policy.url }}">{{ policy.title }}</a>
+      {%- endfor -%}
+    </nav>
+
+    {%- if section.settings.disclaimer != blank -%}
+      <div class="site-footer__disclaimer">{{ section.settings.disclaimer }}</div>
+    {%- endif -%}
+  </div>
+</footer>
+
+{% stylesheet %}
+.site-footer {
+  background: var(--color-text);
+  color: var(--color-text-inverse);
+  padding-top: var(--size-2xl);
+  padding-bottom: var(--size-2xl);
+}
+.site-footer__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--size-lg);
+  text-align: center;
+}
+.site-footer__logo-text {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+}
+.site-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--size-sm) var(--size-lg);
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.7);
+}
+.site-footer__legal:empty { display: none; }
+.site-footer__legal a { text-decoration: underline; }
+.site-footer__legal a:hover { color: #FFFFFF; }
+.site-footer__disclaimer {
+  max-width: 640px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.4);
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "text",
+      "id": "legal_pages",
+      "label": "Legal page handles",
+      "info": "Comma-separated page handles linked in the footer. Pages that do not exist are skipped. Store policies are added automatically."
+    },
+    {
+      "type": "text",
+      "id": "legal_label",
+      "label": "Legal links label",
+      "info": "Read by screen readers.",
+      "default": "Legal"
+    },
+    {
+      "type": "richtext",
+      "id": "disclaimer",
+      "label": "Disclaimer",
+      "default": "<p>This site is not a part of the Facebook website or Meta Platforms, Inc. Additionally, this site is not endorsed by Facebook in any way. FACEBOOK is a trademark of Meta Platforms, Inc.</p>"
+    }
+  ]
+}
+{% endschema %}

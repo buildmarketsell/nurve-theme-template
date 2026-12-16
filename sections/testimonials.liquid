@@ -1,0 +1,278 @@
+<section class="testimonials section-spacing">
+  <div class="container">
+
+    {%- if section.settings.stat != blank -%}
+      <p class="testimonials__stat">{{ section.settings.stat }}</p>
+    {%- endif -%}
+
+    <div class="section-header">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="section-eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="section-heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+    </div>
+
+    <div class="testimonials__grid" aria-label="{{ 'general.customer_testimonials' | t }}">
+      {%- for block in section.blocks -%}
+        <article class="testimonial-card" {{ block.shopify_attributes }}>
+          <blockquote class="testimonial-card__quote">
+            <p>{{ block.settings.quote }}</p>
+          </blockquote>
+
+          <footer class="testimonial-card__author">
+            {%- if block.settings.avatar != blank -%}
+              {{ block.settings.avatar | image_url: width: 80 | image_tag: loading: 'lazy', alt: block.settings.name, class: 'testimonial-card__avatar' }}
+            {%- else -%}
+              <div class="testimonial-card__avatar testimonial-card__avatar--placeholder" aria-hidden="true">{{ block.settings.name | slice: 0 }}</div>
+            {%- endif -%}
+            <div class="testimonial-card__meta">
+              <div class="testimonial-card__name-row">
+                <cite class="testimonial-card__name">{{ block.settings.name }}</cite>
+                {%- if block.settings.verified -%}
+                  <span class="testimonial-card__verified" aria-label="{{ 'general.verified' | t }}" title="{{ 'general.verified' | t }}">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.39 1.39 2.77-.39 1.39 2.39L21 7l-.39 2.77L22 12l-1.39 2.39.39 2.77-2.39 1.39L17.39 21 15 19.61 12 22l-3-2.39L6.61 21l-1.39-2.39-2.39-1.39.39-2.77L2 12l1.39-2.39L3 7l2.39-2.39 2.77.39L9.61 3.39 12 2z"/><path d="M9 12.5l2 2 4-4.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                {%- endif -%}
+              </div>
+              {%- if block.settings.role != blank -%}
+                <span class="testimonial-card__role">{{ block.settings.role }}</span>
+              {%- endif -%}
+            </div>
+          </footer>
+        </article>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+{% stylesheet %}
+.testimonials { background: var(--color-surface, #f9fafb); }
+
+.testimonials__stat {
+  font-family: var(--font-mono);
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: var(--size-sm);
+}
+
+.testimonials .section-header { margin-bottom: var(--size-2xl); }
+.testimonials .section-heading { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+
+.testimonials__grid {
+  column-count: 1;
+  column-gap: var(--size-lg);
+}
+@media (min-width: 640px) {
+  .testimonials__grid { column-count: 2; }
+}
+@media (min-width: 1024px) {
+  .testimonials__grid { column-count: 3; }
+}
+
+.testimonial-card {
+  break-inside: avoid;
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-lg);
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid var(--color-border, #e5e7eb);
+  padding: var(--size-lg);
+  margin-bottom: var(--size-lg);
+}
+
+.testimonial-card__quote {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--color-text);
+  margin: 0;
+}
+.testimonial-card__quote p { margin: 0; }
+
+.testimonial-card__author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.testimonial-card__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.testimonial-card__avatar--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-border, #e5e7eb);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-muted, #6b7280);
+  text-transform: uppercase;
+}
+
+.testimonial-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.testimonial-card__name-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.testimonial-card__name {
+  font-size: 13px;
+  font-weight: 700;
+  font-style: normal;
+  color: var(--color-text);
+}
+
+.testimonial-card__verified {
+  display: inline-flex;
+  color: var(--color-accent-soft);
+  flex-shrink: 0;
+}
+
+.testimonial-card__role {
+  font-size: 12px;
+  color: var(--color-text-muted, #9ca3af);
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    {
+      "type": "text",
+      "id": "stat",
+      "label": "Stat line",
+      "default": "Trusted by 225,000+ customers worldwide"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label",
+      "default": "Customer Reviews"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Real results from real people"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Review text",
+          "default": "I used to sleep through three alarms every morning. With Nurve I wake up on the first vibration, calm and without the cortisol spike. My partner hasn't been woken up once."
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Avatar photo"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Customer name",
+          "default": "Sarah M."
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "Location or role",
+          "default": "Manchester, UK"
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Show verified badge",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "I used to sleep through three alarms every morning. With Nurve I wake up on the first vibration, calm and without the cortisol spike. My partner hasn't been woken up once.",
+            "name": "Sarah M.",
+            "role": "Manchester, UK",
+            "verified": true
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The vibration is firm enough to wake me reliably but gentle enough that I don't bolt upright in a panic. My morning heart rate is noticeably lower and my focus throughout the day is sharper.",
+            "name": "Dr. James R.",
+            "role": "Surgeon, New York",
+            "verified": true
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "My husband and I have completely different work hours. I get up at 5am for my shift and he sleeps straight through. This bracelet changed everything — worth every penny.",
+            "name": "Claire T.",
+            "role": "Dublin, Ireland",
+            "verified": true
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "I'm a notoriously heavy sleeper and was convinced nothing would work. Tried it for two weeks and it hasn't failed once. The gradual vibration build-up is exactly the right approach.",
+            "name": "Alex K.",
+            "role": "Berlin, Germany",
+            "verified": true
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Bought it on a whim during a sale. Three months later I genuinely cannot imagine waking up without it. The sleep quality improvement alone was worth it, let alone the alarm.",
+            "name": "Tom B.",
+            "role": "Toronto, Canada",
+            "verified": true
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "As a parent of light sleepers, every noise in the morning was a disaster waiting to happen. Nurve solved it. No sound, no disruption — just me, awake, on time, alone.",
+            "name": "Maria L.",
+            "role": "Barcelona, Spain",
+            "verified": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,193 @@
+{%- comment -%}
+  Slide-in cart. Opens after add to cart and from the header cart icon, so shoppers stay on the page.
+  assets/cart-drawer.js re-renders [data-cart-drawer-content] through the Section Rendering API
+  after every cart change. /cart still works as a full-page fallback.
+{%- endcomment -%}
+{%- liquid
+  assign gift_product = section.settings.gift_product
+  assign show_gift = false
+  if gift_product != blank and cart.item_count > 0
+    assign show_gift = true
+    for item in cart.items
+      if item.product_id == gift_product.id
+        assign show_gift = false
+      endif
+    endfor
+  endif
+-%}
+
+<div class="cart-drawer" data-cart-drawer data-section-id="{{ section.id }}" data-change-url="{{ routes.cart_change_url }}" hidden>
+  <div class="cart-drawer__overlay" data-cart-close></div>
+
+  <aside class="cart-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" tabindex="-1">
+    <div class="cart-drawer__content" data-cart-drawer-content data-item-count="{{ cart.item_count }}">
+      <header class="cart-drawer__header">
+        <h2 class="cart-drawer__title" id="cart-drawer-title">
+          {{ 'cart.drawer.title' | t }}
+          <span class="cart-drawer__count">{{ cart.item_count }}</span>
+        </h2>
+        <button type="button" class="cart-drawer__close" data-cart-close aria-label="{{ 'cart.drawer.close' | t }}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+
+      {%- if cart.item_count > 0 -%}
+        <div class="cart-drawer__body">
+          {%- if section.settings.shipping_message != blank -%}
+            <p class="cart-drawer__shipping">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              {{ section.settings.shipping_message | escape }}
+            </p>
+          {%- endif -%}
+
+          <p class="cart-drawer__error" data-cart-error role="alert" hidden>{{ 'cart.drawer.error' | t }}</p>
+
+          <ul class="cart-drawer__items">
+            {%- for item in cart.items -%}
+              <li class="cart-drawer__item">
+                <a href="{{ item.url }}" class="cart-drawer__item-image">
+                  {%- comment -%} The wristband shows the clean render the pack cards use, not the badged product photo {%- endcomment -%}
+                  {%- if item.product.handle == 'nurve-wristband' -%}
+                    <img src="{{ 'package-band.webp' | asset_url }}" alt="{{ item.title | escape }}" width="240" height="240" loading="lazy">
+                  {%- elsif item.image -%}
+                    {{ item.image | image_url: width: 180 | image_tag: loading: 'lazy', alt: item.title }}
+                  {%- endif -%}
+                </a>
+                <div class="cart-drawer__item-details">
+                  <a href="{{ item.url }}" class="cart-drawer__item-title">{{ item.product.title }}</a>
+                  {%- unless item.product.has_only_default_variant -%}
+                    <p class="cart-drawer__item-variant">{{ item.variant.title }}</p>
+                  {%- endunless -%}
+                  <p class="cart-drawer__item-price">
+                    {%- if item.final_line_price == 0 -%}
+                      {{ 'cart.free' | t }}
+                    {%- else -%}
+                      {%- if item.original_line_price > item.final_line_price -%}<s>{{ item.original_line_price | money }}</s>{%- endif -%}
+                      {{ item.final_line_price | money }}
+                    {%- endif -%}
+                  </p>
+                </div>
+                <div class="cart-drawer__item-actions">
+                  {%- if item.properties._gift_for != blank -%}
+                    <span class="cart-drawer__gift-quantity" aria-label="{{ 'cart.quantity' | t }}">{{ item.quantity }}</span>
+                  {%- else -%}
+                    <div class="cart-drawer__stepper">
+                      <button type="button" data-cart-step="-1" data-line-key="{{ item.key }}" data-quantity="{{ item.quantity }}" aria-label="{{ 'cart.decrease_quantity' | t }}">−</button>
+                      <span aria-label="{{ 'cart.quantity' | t }}">{{ item.quantity }}</span>
+                      <button type="button" data-cart-step="1" data-line-key="{{ item.key }}" data-quantity="{{ item.quantity }}" aria-label="{{ 'cart.increase_quantity' | t }}">+</button>
+                    </div>
+                  {%- endif -%}
+                  <button type="button" class="cart-drawer__remove" data-cart-remove data-line-key="{{ item.key }}">{{ 'cart.remove' | t }}</button>
+                </div>
+              </li>
+            {%- endfor -%}
+          </ul>
+
+          {%- if show_gift -%}
+            <div class="cart-drawer__gift">
+              <p class="cart-drawer__gift-heading">{{ section.settings.gift_heading | escape }}</p>
+              <div class="cart-drawer__gift-card">
+                {%- if gift_product.featured_image -%}
+                  {{ gift_product.featured_image | image_url: width: 140 | image_tag: loading: 'lazy', alt: '', class: 'cart-drawer__gift-image' }}
+                {%- endif -%}
+                <div>
+                  <p class="cart-drawer__gift-title">{{ section.settings.gift_title | default: gift_product.title | escape }}</p>
+                  <p class="cart-drawer__gift-price">
+                    {%- if section.settings.gift_value != blank -%}<s>{{ section.settings.gift_value | escape }}</s>{%- endif -%}
+                    <strong>{{ 'cart.free' | t }}</strong>
+                  </p>
+                </div>
+                <span class="cart-drawer__gift-tag">{{ 'cart.drawer.gift_included' | t }}</span>
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+
+        <footer class="cart-drawer__footer">
+          <div class="cart-drawer__total">
+            <span>{{ 'cart.total' | t }}</span>
+            <span>
+              {%- if cart.total_discount > 0 -%}<s>{{ cart.original_total_price | money }}</s>{%- endif -%}
+              {{ cart.total_price | money }}
+            </span>
+          </div>
+          <form action="{{ routes.cart_url }}" method="post">
+            <button type="submit" name="checkout" class="cart-drawer__checkout">{{ 'cart.checkout' | t }}</button>
+          </form>
+          {%- if section.blocks.size > 0 -%}
+            <ul class="cart-drawer__trust">
+              {%- for block in section.blocks -%}
+                <li {{ block.shopify_attributes }}>
+                  {%- render 'cart-drawer-icon', icon: block.settings.icon -%}
+                  <span>{{ block.settings.text | escape | newline_to_br }}</span>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </footer>
+      {%- else -%}
+        <div class="cart-drawer__empty">
+          <p>{{ 'cart.drawer.empty' | t }}</p>
+          <button type="button" class="cart-drawer__checkout" data-cart-close>{{ 'cart.drawer.keep_shopping' | t }}</button>
+        </div>
+      {%- endif -%}
+    </div>
+  </aside>
+</div>
+
+{%- comment -%} Funnel templates have no header, so they get a floating button to reopen the cart. {%- endcomment -%}
+{%- if template.suffix == 'funnel' -%}
+  <button type="button" class="cart-drawer-fab" data-cart-open data-cart-fab aria-label="{{ 'header.cart_with_count' | t: count: cart.item_count }}"{% if cart.item_count == 0 %} hidden{% endif %}>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    <span class="cart-drawer-fab__count" data-cart-fab-count>{{ cart.item_count }}</span>
+  </button>
+{%- endif -%}
+
+<script src="{{ 'cart-drawer.js' | asset_url }}" defer></script>
+{{ 'cart-drawer.css' | asset_url | stylesheet_tag }}
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "shipping_message",
+      "label": "Shipping message",
+      "default": "You've unlocked FREE shipping!",
+      "info": "Only say this if shipping really is free on every order."
+    },
+    { "type": "header", "content": "Free gift" },
+    {
+      "type": "product",
+      "id": "gift_product",
+      "label": "Gift product",
+      "info": "Shown as included with the order. Hidden once this product is in the cart as a real line."
+    },
+    { "type": "text", "id": "gift_heading", "label": "Heading", "default": "Free gift unlocked!" },
+    { "type": "text", "id": "gift_title", "label": "Title", "info": "Defaults to the product title." },
+    { "type": "text", "id": "gift_value", "label": "Crossed-out value", "info": "e.g. $15.99" }
+  ],
+  "blocks": [
+    {
+      "type": "trust_item",
+      "name": "Trust item",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "star", "label": "Star" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "box", "label": "Box" }
+          ],
+          "default": "star"
+        },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Rated 4.7/5" }
+      ]
+    }
+  ]
+}
+{% endschema %}

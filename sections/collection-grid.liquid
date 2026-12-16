@@ -1,0 +1,174 @@
+<section class="collection-page">
+  <div class="collection-page__header">
+    <div class="container">
+      <h1 class="collection-page__title">{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}
+        <p class="collection-page__description">{{ collection.description }}</p>
+      {%- endif -%}
+      <p class="collection-page__count">{{ 'collections.products_count' | t: count: collection.products_count }}</p>
+    </div>
+  </div>
+
+  <div class="container collection-page__body">
+    {%- if section.settings.show_sort -%}
+      <div class="collection-page__toolbar">
+        <div class="collection-page__sort">
+          <label for="sort-by" class="collection-page__sort-label">{{ 'collections.sort_by' | t }}</label>
+          <select id="sort-by" name="sort_by" class="collection-page__sort-select" onchange="window.location.search = '?sort_by=' + this.value">
+            {%- for option in collection.sort_options -%}
+              <option value="{{ option.value }}" {%- if option.value == collection.sort_by %} selected{%- endif -%}>{{ option.name }}</option>
+            {%- endfor -%}
+          </select>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- paginate collection.products by section.settings.products_per_page -%}
+      {%- if collection.products.size > 0 -%}
+        <div class="collection-page__grid">
+          {%- for product in collection.products -%}
+            {%- render 'product-card', product: product, image_ratio: section.settings.image_ratio -%}
+          {%- endfor -%}
+        </div>
+
+        {%- if paginate.pages > 1 -%}
+          <nav class="pagination" aria-label="{{ 'general.pagination' | t }}">
+            {{ paginate | default_pagination: anchor: '' }}
+          </nav>
+        {%- endif -%}
+      {%- else -%}
+        <div class="collection-page__empty">
+          <p>{{ 'collections.empty' | t }}</p>
+          <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">{{ 'collections.browse_all' | t }}</a>
+        </div>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.collection-page__header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--size-2xl) 0 var(--size-xl);
+  text-align: center;
+}
+.collection-page__title {
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--size-sm);
+}
+.collection-page__description {
+  font-size: 16px;
+  color: var(--color-text-muted);
+  max-width: 560px;
+  margin-inline: auto;
+  margin-bottom: var(--size-sm);
+}
+.collection-page__count {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.collection-page__body { padding-top: var(--size-xl); padding-bottom: var(--size-3xl); }
+
+.collection-page__toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--size-lg);
+}
+.collection-page__sort {
+  display: flex;
+  align-items: center;
+  gap: var(--size-sm);
+}
+.collection-page__sort-label { font-size: 13px; color: var(--color-text-muted); font-weight: 500; }
+.collection-page__sort-select {
+  padding: 8px var(--size-md);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.collection-page__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--size-md);
+}
+@media (min-width: 768px) { .collection-page__grid { grid-template-columns: repeat(3, 1fr); gap: var(--size-lg); } }
+@media (min-width: 1200px) { .collection-page__grid { grid-template-columns: repeat(4, 1fr); } }
+
+.collection-page__empty {
+  text-align: center;
+  padding: var(--size-3xl) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--size-lg);
+  color: var(--color-text-muted);
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: var(--size-sm);
+  margin-top: var(--size-2xl);
+  flex-wrap: wrap;
+}
+.pagination a,
+.pagination span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px; height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-border);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all var(--transition);
+}
+.pagination a:hover,
+.pagination .current {
+  background: var(--color-text);
+  color: var(--color-text-inverse);
+  border-color: var(--color-text);
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Collection grid",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "label": "Products per page",
+      "default": 12
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Product image ratio",
+      "options": [
+        { "value": "square", "label": "Square" },
+        { "value": "portrait", "label": "Portrait" }
+      ],
+      "default": "square"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sort",
+      "label": "Show sort dropdown",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

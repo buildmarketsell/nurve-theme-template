@@ -1,0 +1,11 @@
+{%- comment -%}
+  Five stars with `rating` (rounded to the nearest whole star) filled in.
+  Params: rating (number 0-5), size (px)
+{%- endcomment -%}
+{%- assign filled = rating | round -%}
+<span class="review-stars" role="img" aria-label="{{ rating }} / 5">
+  {%- for i in (1..5) -%}
+    <svg viewBox="0 0 20 20" width="{{ size }}" height="{{ size }}" aria-hidden="true"><path fill="{% if i <= filled %}var(--color-star){% else %}var(--color-border){% endif %}" d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.9z"/></svg>
+  {%- endfor -%}
+</span>
+<style>.review-stars { display: inline-flex; gap: 2px; }</style>
